@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DPR — Rasi-Pindi Heritage Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:     #1a1208;
+    --char:    #2c1f0e;
+    --terra:   #8b3a1a;
+    --gold:    #c9882a;
+    --saffron: #e8a020;
+    --cream:   #f5ede0;
+    --parch:   #ede0c8;
+    --smoke:   #f9f5ef;
+    --white:   #ffffff;
+    --gray:    #7a6a58;
+    --green:   #3a6640;
+    --teal:    #1e5c5c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--smoke);color:var(--ink);line-height:1.7}
+
+  /* ── COVER ── */
+  .cover{
+    background:var(--char);
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    padding:60px 40px;
+    position:relative;overflow:hidden;
+    text-align:center;
+  }
+  .cover-pattern{
+    position:absolute;inset:0;opacity:.08;
+    background-image:repeating-conic-gradient(var(--gold) 0% 25%,transparent 0% 50%);
+    background-size:24px 24px;
+  }
+  .cover-border{
+    position:absolute;inset:20px;
+    border:1.5px solid var(--gold);opacity:.35;pointer-events:none;
+  }
+  .cover-inner{position:relative;z-index:1;max-width:780px;}
+  .badge{
+    display:inline-block;
+    border:1px solid var(--saffron);
+    color:var(--saffron);
+    font-family:'DM Sans',sans-serif;
+    font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    padding:6px 18px;border-radius:2px;margin-bottom:36px;
+  }
+  .cover-logo{
+    width:90px;height:90px;margin:0 auto 28px;
+  }
+  .cover h1{
+    font-family:'Cinzel',serif;
+    font-size:clamp(2.2rem,5vw,3.6rem);
+    font-weight:700;color:var(--white);
+    line-height:1.15;margin-bottom:12px;
+  }
+  .cover h1 span{color:var(--saffron);}
+  .cover .tagline{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;font-size:1.25rem;
+    color:var(--parch);margin-bottom:48px;
+  }
+  .cover-meta{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+    margin-top:48px;
+  }
+  .cover-meta-item{
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+    border-radius:4px;padding:16px 12px;
+  }
+  .cover-meta-item .label{
+    font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--saffron);margin-bottom:6px;
+  }
+  .cover-meta-item .val{
+    font-family:'Cinzel',serif;font-size:1rem;color:var(--white);
+  }
+  .cover-divider{
+    width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    margin:0 auto 28px;
+  }
+
+  /* ── PAGE LAYOUT ── */
+  .page{max-width:1020px;margin:0 auto;padding:64px 40px;}
+  @media(max-width:700px){.page{padding:40px 20px;}}
+
+  /* ── SECTION HEADING ── */
+  .sec{margin-bottom:72px;}
+  .sec-header{
+    display:flex;align-items:center;gap:16px;margin-bottom:32px;
+  }
+  .sec-num{
+    font-family:'Cinzel',serif;font-size:.8rem;
+    color:var(--terra);letter-spacing:.1em;
+    min-width:36px;
+  }
+  .sec-title{
+    font-family:'Cinzel',serif;
+    font-size:1.6rem;font-weight:600;color:var(--char);
+  }
+  .sec-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent);}
+  .sec-body p{
+    font-size:1rem;color:var(--char);margin-bottom:14px;
+    font-family:'Cormorant Garamond',serif;font-size:1.12rem;
+  }
+
+  /* ── HIGHLIGHT BOXES ── */
+  .highlight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:28px 0;}
+  .hl-box{
+    background:var(--parch);border-left:3px solid var(--gold);
+    border-radius:3px;padding:18px 20px;
+  }
+  .hl-box .hl-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:4px;}
+  .hl-box .hl-val{font-family:'Cinzel',serif;font-size:1.3rem;color:var(--char);}
+  .hl-box .hl-sub{font-size:.82rem;color:var(--gray);margin-top:2px;}
+
+  /* ── CALLOUT ── */
+  .callout{
+    background:var(--char);color:var(--cream);
+    border-radius:6px;padding:24px 28px;margin:28px 0;
+    border-left:4px solid var(--saffron);
+  }
+  .callout strong{color:var(--saffron);}
+
+  /* ── TABLES ── */
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.92rem;}
+  thead tr{background:var(--char);color:var(--cream);}
+  thead th{padding:12px 16px;text-align:left;font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.08em;font-weight:600;}
+  tbody tr:nth-child(even){background:var(--parch);}
+  tbody tr:hover{background:rgba(201,136,42,.1);}
+  tbody td{padding:11px 16px;border-bottom:1px solid rgba(0,0,0,.06);}
+  tfoot tr{background:var(--terra);}
+  tfoot td{padding:12px 16px;color:var(--white);font-weight:600;font-family:'Cinzel',serif;}
+
+  /* ── SVG DIAGRAMS ── */
+  .diagram-wrap{
+    background:var(--white);border:1px solid var(--parch);
+    border-radius:6px;padding:24px;margin:28px 0;
+    overflow-x:auto;
+  }
+  .diagram-wrap h3{
+    font-family:'Cinzel',serif;font-size:1rem;color:var(--terra);
+    margin-bottom:20px;text-align:center;letter-spacing:.06em;
+  }
+  svg text{font-family:'DM Sans',sans-serif;}
+
+  /* ── SWOT ── */
+  .swot-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:6px;overflow:hidden;margin:24px 0;}
+  .swot-cell{padding:24px;position:relative;}
+  .swot-cell.S{background:#1e3d1e;color:var(--cream);}
+  .swot-cell.W{background:#3d1e1e;color:var(--cream);}
+  .swot-cell.O{background:#1e2e3d;color:var(--cream);}
+  .swot-cell.T{background:#3d3310;color:var(--cream);}
+  .swot-cell h4{
+    font-family:'Cinzel',serif;font-size:1.1rem;
+    margin-bottom:12px;opacity:.9;
+  }
+  .swot-cell ul{padding-left:18px;font-size:.88rem;line-height:1.8;opacity:.85;}
+  .swot-tag{
+    position:absolute;top:12px;right:14px;
+    font-family:'Cinzel',serif;font-size:2rem;font-weight:700;
+    opacity:.12;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline{margin:24px 0;}
+  .tl-item{display:flex;gap:20px;margin-bottom:24px;align-items:flex-start;}
+  .tl-dot{
+    min-width:36px;height:36px;border-radius:50%;
+    background:var(--terra);color:var(--white);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cinzel',serif;font-size:.75rem;font-weight:700;flex-shrink:0;
+  }
+  .tl-content h4{font-family:'Cinzel',serif;font-size:.95rem;color:var(--char);margin-bottom:4px;}
+  .tl-content p{font-size:.88rem;color:var(--gray);}
+
+  /* ── FINANCE BAR ── */
+  .fin-bar-wrap{margin:20px 0;}
+  .fin-bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .fin-bar-label{min-width:180px;font-size:.85rem;color:var(--char);}
+  .fin-bar-track{flex:1;background:var(--parch);border-radius:3px;height:18px;overflow:hidden;}
+  .fin-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.72rem;color:var(--white);font-weight:600;}
+  .fin-bar-amt{min-width:80px;text-align:right;font-family:'Cinzel',serif;font-size:.88rem;}
+
+  /* ── PRINT ── */
+  @media print{
+    .cover{min-height:auto;page-break-after:always;}
+    .sec{page-break-inside:avoid;}
+  }
+  .page-break{page-break-before:always;margin-top:80px;}
+
+  /* ── FOOTER ── */
+  .doc-footer{
+    background:var(--char);color:var(--parch);
+    text-align:center;padding:32px;font-size:.82rem;
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+  }
+  .doc-footer strong{color:var(--saffron);}
+
+  /* ── PRODUCT VISUAL ── */
+  .product-specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:24px 0;}
+  .spec-card{
+    background:var(--white);border:1px solid var(--parch);border-radius:6px;
+    padding:20px;text-align:center;
+  }
+  .spec-icon{font-size:2rem;margin-bottom:8px;}
+  .spec-card h4{font-family:'Cinzel',serif;font-size:.85rem;color:var(--terra);margin-bottom:4px;}
+  .spec-card p{font-size:.82rem;color:var(--gray);}
+
+  .badge-row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;}
+  .tag-badge{
+    background:var(--cream);border:1px solid var(--gold);
+    color:var(--char);font-size:.75rem;font-weight:600;letter-spacing:.06em;
+    padding:5px 14px;border-radius:20px;
+  }
+  .tag-badge.green{background:#eaf2eb;border-color:var(--green);color:var(--green);}
+  .tag-badge.blue{background:#e8f2f2;border-color:var(--teal);color:var(--teal);}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ COVER PAGE ═══════════ -->
+<div class="cover">
+  <div class="cover-pattern"></div>
+  <div class="cover-border"></div>
+  <div class="cover-inner">
+    <div class="badge">Detailed Project Report · Phase I · 2025–26</div>
+
+    <!-- Sesame mandala SVG logo -->
+    <svg class="cover-logo" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="45" cy="45" r="42" stroke="#c9882a" stroke-width="1.5" opacity=".6"/>
+      <circle cx="45" cy="45" r="30" stroke="#c9882a" stroke-width="1" opacity=".4"/>
+      <!-- sesame seeds arranged in mandala -->
+      <g fill="#c9882a">
+        <ellipse cx="45" cy="18" rx="4" ry="7" transform="rotate(0 45 45)"/>
+        <ellipse cx="45" cy="18" rx="4" ry="7" transform="rotate(45 45 45)"/>
+        <ellipse cx="45" cy="18" rx="4" ry="7" transform="rotate(90 45 45)"/>
+        <ellipse cx="45" cy="18" rx="4" ry="7" transform="rotate(135 45 45)"/>
+        <ellipse cx="45" cy="18" rx="4" ry="7" transform="rotate(180 45 45)"/>
+        <ellipse cx="45" cy="18" rx="4" ry="7" transform="rotate(225 45 45)"/>
+        <ellipse cx="45" cy="18" rx="4" ry="7" transform="rotate(270 45 45)"/>
+        <ellipse cx="45" cy="18" rx="4" ry="7" transform="rotate(315 45 45)"/>
+      </g>
+      <circle cx="45" cy="45" r="10" fill="#2c1f0e" stroke="#c9882a" stroke-width="1"/>
+      <text x="45" y="49" text-anchor="middle" font-size="8" fill="#c9882a" font-family="Cinzel, serif">RP</text>
+    </svg>
+
+    <div class="cover-divider"></div>
+    <h1>Rasi-Pindi<br><span>Heritage Hub</span></h1>
+    <p class="tagline">"Zero-Waste Valorisation of Black Sesame · Odisha–Andhra Border"</p>
+
+    <div style="font-family:'DM Sans',sans-serif;font-size:.82rem;color:rgba(255,255,255,.5);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;">
+      PMFME · MUDRA · GI-TAG Pathway · Solar-Powered Processing
+    </div>
+
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="label">Project Cost</div>
+        <div class="val">₹5,00,000</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">PMFME Subsidy</div>
+        <div class="val">₹1,75,000</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Payback Period</div>
+        <div class="val">14–18 Months</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Sector</div>
+        <div class="val" style="font-size:.82rem;">Food Processing</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">DSCR</div>
+        <div class="val">&gt;2.0</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Location</div>
+        <div class="val" style="font-size:.82rem;">Odisha–AP Border</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ BODY PAGES ═══════════ -->
+<div class="page">
+
+  <!-- ── SEC 1: EXECUTIVE SUMMARY ── -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">01</div>
+      <div class="sec-title">Executive Summary</div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="sec-body">
+      <p><strong>Rasi-Pindi Heritage Hub</strong> is a micro food-processing enterprise proposed at the Odisha–Andhra Pradesh border, strategically positioned to harvest the cultural, agricultural, and trade advantages of both states. The venture specialises in the <em>"Zero-Waste"</em> valorisation of <strong>black sesame oil cake (til pindi)</strong> — a protein-rich byproduct routinely discarded by expeller mills — and transforms it into shelf-stable, premium <strong>"Spiced Black Sesame Crisps"</strong> (trade name: <em>Pindi Odiyam</em>).</p>
+      <p>The project bridges Southern Odisha's abundant raw sesame supply with North Andhra's centuries-old <em>odiyam</em> cracker tradition, then upgrades both through modern solar-tunnel dehydration and food-science hygiene protocols to meet urban premium and export standards.</p>
+
+      <div class="highlight-grid">
+        <div class="hl-box">
+          <div class="hl-label">Core Product</div>
+          <div class="hl-val">Pindi Odiyam</div>
+          <div class="hl-sub">Spiced Black Sesame Crisps</div>
+        </div>
+        <div class="hl-box">
+          <div class="hl-label">Protein Content</div>
+          <div class="hl-val">~35%</div>
+          <div class="hl-sub">Superfood positioning</div>
+        </div>
+        <div class="hl-box">
+          <div class="hl-label">Shelf Life</div>
+          <div class="hl-val">12 Months</div>
+          <div class="hl-sub">Nitrogen-flush vacuum pack</div>
+        </div>
+        <div class="hl-box">
+          <div class="hl-label">Moisture Target</div>
+          <div class="hl-val">&lt;10%</div>
+          <div class="hl-sub">NABL-certified testing</div>
+        </div>
+        <div class="hl-box">
+          <div class="hl-label">GI-Tag Pathway</div>
+          <div class="hl-val">Eligible</div>
+          <div class="hl-sub">Heritage recipe, border origin</div>
+        </div>
+        <div class="hl-box">
+          <div class="hl-label">Energy Source</div>
+          <div class="hl-val">Solar</div>
+          <div class="hl-sub">Force-convection tunnel dryer</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Strategic Insight:</strong> Black sesame oil cake is currently sold by mills at ₹8–12/kg as cattle feed. After processing into Pindi Odiyam, the same material commands ₹320–480/kg (250g retail pouch @ ₹80–120). This 30–40× value multiplication is the commercial engine of the project.
+      </div>
+
+      <div class="badge-row">
+        <span class="tag-badge">PMFME Eligible</span>
+        <span class="tag-badge">MUDRA Shishu/Kishor</span>
+        <span class="tag-badge green">GI-Tag Candidate</span>
+        <span class="tag-badge green">FSSAI Cat 15.1</span>
+        <span class="tag-badge blue">Solar Powered</span>
+        <span class="tag-badge blue">NABL Tested</span>
+        <span class="tag-badge">Aflatoxin Compliant</span>
+        <span class="tag-badge">Zero-Waste</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SEC 2: PRODUCT PROFILE ── -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">02</div>
+      <div class="sec-title">Product Profile &amp; Nutritional Identity</div>
+      <div class="sec-rule"></div>
+    </div>
+
+    <!-- Product SVG diagram -->
+    <div class="diagram-wrap">
+      <h3>PINDI ODIYAM — NUTRITIONAL &amp; SENSORY PROFILE</h3>
+      <svg viewBox="0 0 720 260" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- central product -->
+        <ellipse cx="360" cy="130" rx="70" ry="70" fill="#2c1f0e" stroke="#c9882a" stroke-width="2"/>
+        <text x="360" y="122" text-anchor="middle" font-size="11" fill="#c9882a" font-weight="bold" font-family="Cinzel,serif">PINDI</text>
+        <text x="360" y="138" text-anchor="middle" font-size="11" fill="#c9882a" font-weight="bold" font-family="Cinzel,serif">ODIYAM</text>
+        <text x="360" y="154" text-anchor="middle" font-size="9" fill="#e8a020" font-family="DM Sans,sans-serif">Crisp · Heritage</text>
+
+        <!-- Nutrient spokes -->
+        <!-- Protein 35% -->
+        <line x1="295" y1="95" x2="180" y2="50" stroke="#c9882a" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect x="60" y="26" width="120" height="46" rx="4" fill="#1e3d1e"/>
+        <text x="120" y="44" text-anchor="middle" font-size="10" fill="#a8d5ab" font-family="DM Sans,sans-serif" font-weight="600">Protein</text>
+        <text x="120" y="60" text-anchor="middle" font-size="14" fill="#ffffff" font-family="Cinzel,serif">~35%</text>
+
+        <!-- Fat 28% -->
+        <line x1="295" y1="155" x2="165" y2="190" stroke="#c9882a" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect x="48" y="168" width="120" height="46" rx="4" fill="#3d1e1e"/>
+        <text x="108" y="186" text-anchor="middle" font-size="10" fill="#f5a0a0" font-family="DM Sans,sans-serif" font-weight="600">Healthy Fat</text>
+        <text x="108" y="202" text-anchor="middle" font-size="14" fill="#ffffff" font-family="Cinzel,serif">~28%</text>
+
+        <!-- Calcium -->
+        <line x1="360" y1="62" x2="360" y2="10" stroke="#c9882a" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect x="300" y="0" width="120" height="36" rx="4" fill="#1e2e3d"/>
+        <text x="360" y="13" text-anchor="middle" font-size="9" fill="#a0c8f0" font-family="DM Sans,sans-serif">Calcium</text>
+        <text x="360" y="28" text-anchor="middle" font-size="12" fill="#ffffff" font-family="Cinzel,serif">975 mg/100g</text>
+
+        <!-- Iron -->
+        <line x1="360" y1="198" x2="360" y2="244" stroke="#c9882a" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect x="300" y="226" width="120" height="34" rx="4" fill="#3d3310"/>
+        <text x="360" y="240" text-anchor="middle" font-size="9" fill="#f5d080" font-family="DM Sans,sans-serif">Iron</text>
+        <text x="360" y="254" text-anchor="middle" font-size="12" fill="#ffffff" font-family="Cinzel,serif">14.5 mg/100g</text>
+
+        <!-- Fibre -->
+        <line x1="424" y1="95" x2="545" y2="50" stroke="#c9882a" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect x="542" y="26" width="120" height="46" rx="4" fill="#1e3d30"/>
+        <text x="602" y="44" text-anchor="middle" font-size="10" fill="#a8d5c8" font-family="DM Sans,sans-serif" font-weight="600">Dietary Fibre</text>
+        <text x="602" y="60" text-anchor="middle" font-size="14" fill="#ffffff" font-family="Cinzel,serif">~11%</text>
+
+        <!-- Sesamin -->
+        <line x1="424" y1="155" x2="556" y2="190" stroke="#c9882a" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect x="554" y="168" width="130" height="46" rx="4" fill="#2e1a3d"/>
+        <text x="619" y="186" text-anchor="middle" font-size="10" fill="#c8a8f0" font-family="DM Sans,sans-serif" font-weight="600">Sesamin (Lignin)</text>
+        <text x="619" y="202" text-anchor="middle" font-size="12" fill="#ffffff" font-family="Cinzel,serif">Anti-oxidant</text>
+      </svg>
+    </div>
+
+    <div class="product-specs">
+      <div class="spec-card"><div class="spec-icon">⬛</div><h4>Colour</h4><p>Deep charcoal-black with spice specks</p></div>
+      <div class="spec-card"><div class="spec-icon">🌶️</div><h4>Flavour</h4><p>Nutty, mildly spiced; roasted garlic finish</p></div>
+      <div class="spec-card"><div class="spec-icon">💧</div><h4>Moisture</h4><p>&lt;10% (NABL certified)</p></div>
+      <div class="spec-card"><div class="spec-icon">📦</div><h4>Pack Sizes</h4><p>50g / 100g / 250g / 500g bulk</p></div>
+      <div class="spec-card"><div class="spec-icon">🌡️</div><h4>Storage</h4><p>Ambient; avoid direct sunlight</p></div>
+      <div class="spec-card"><div class="spec-icon">⏳</div><h4>Shelf Life</h4><p>12 months (N₂ flush)</p></div>
+    </div>
+  </div>
+
+  <!-- ── SEC 3: LOCATION & RATIONALE ── -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">03</div>
+      <div class="sec-title">Location Strategy &amp; Site Rationale</div>
+      <div class="sec-rule"></div>
+    </div>
+
+    <!-- Map-style SVG -->
+    <div class="diagram-wrap">
+      <h3>STRATEGIC LOCATION — ODISHA–ANDHRA BORDER CORRIDOR</h3>
+      <svg viewBox="0 0 720 280" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background wash -->
+        <rect width="720" height="280" fill="#f5ede0" rx="4"/>
+
+        <!-- Odisha region -->
+        <path d="M30,30 L340,30 L360,140 L300,240 L30,240 Z" fill="#e8d8c0" stroke="#c9882a" stroke-width="1.5" opacity=".7"/>
+        <text x="170" y="80" text-anchor="middle" font-size="13" fill="#8b3a1a" font-family="Cinzel,serif" font-weight="600">ODISHA</text>
+        <text x="170" y="96" text-anchor="middle" font-size="9" fill="#7a6a58" font-family="DM Sans,sans-serif">Black Sesame Belt</text>
+        <!-- Odisha cities -->
+        <circle cx="120" cy="130" r="5" fill="#8b3a1a"/>
+        <text x="132" y="134" font-size="8" fill="#2c1f0e" font-family="DM Sans,sans-serif">Koraput</text>
+        <circle cx="200" cy="160" r="5" fill="#8b3a1a"/>
+        <text x="212" y="164" font-size="8" fill="#2c1f0e" font-family="DM Sans,sans-serif">Rayagada</text>
+        <circle cx="150" cy="190" r="5" fill="#8b3a1a"/>
+        <text x="162" y="194" font-size="8" fill="#2c1f0e" font-family="DM Sans,sans-serif">Nabarangpur</text>
+
+        <!-- Andhra region -->
+        <path d="M380,40 L690,40 L690,250 L420,250 L360,140 Z" fill="#dce8d8" stroke="#3a6640" stroke-width="1.5" opacity=".7"/>
+        <text x="540" y="80" text-anchor="middle" font-size="13" fill="#3a6640" font-family="Cinzel,serif" font-weight="600">ANDHRA PRADESH</text>
+        <text x="540" y="96" text-anchor="middle" font-size="9" fill="#7a6a58" font-family="DM Sans,sans-serif">Odiyam Tradition Belt</text>
+        <!-- AP cities -->
+        <circle cx="580" cy="140" r="5" fill="#3a6640"/>
+        <text x="592" y="144" font-size="8" fill="#2c1f0e" font-family="DM Sans,sans-serif">Vizianagaram</text>
+        <circle cx="520" cy="190" r="5" fill="#3a6640"/>
+        <text x="532" y="194" font-size="8" fill="#2c1f0e" font-family="DM Sans,sans-serif">Srikakulam</text>
+        <circle cx="620" cy="200" r="5" fill="#3a6640"/>
+        <text x="632" y="204" font-size="8" fill="#2c1f0e" font-family="DM Sans,sans-serif">Vizag</text>
+
+        <!-- Project Site Star -->
+        <polygon points="360,120 368,142 390,142 373,156 380,178 360,164 340,178 347,156 330,142 352,142" fill="#c9882a" stroke="#2c1f0e" stroke-width="1"/>
+        <text x="360" y="202" text-anchor="middle" font-size="9" fill="#2c1f0e" font-family="Cinzel,serif" font-weight="700">PROJECT SITE</text>
+        <text x="360" y="214" text-anchor="middle" font-size="8" fill="#7a6a58" font-family="DM Sans,sans-serif">Odisha–AP Border Zone</text>
+
+        <!-- Legend -->
+        <rect x="30" y="248" width="12" height="8" fill="#8b3a1a" rx="2"/>
+        <text x="48" y="257" font-size="8" fill="#2c1f0e" font-family="DM Sans,sans-serif">Raw Material Zone (Odisha)</text>
+        <rect x="220" y="248" width="12" height="8" fill="#3a6640" rx="2"/>
+        <text x="238" y="257" font-size="8" fill="#2c1f0e" font-family="DM Sans,sans-serif">Culinary Tradition Zone (AP)</text>
+        <polygon points="432,252 436,260 440,252 436,248" fill="#c9882a"/>
+        <text x="448" y="257" font-size="8" fill="#2c1f0e" font-family="DM Sans,sans-serif">Project Site</text>
+      </svg>
+    </div>
+
+    <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;margin-bottom:14px;">The border location is not incidental — it is the commercial moat. The site sits within 80 km of major sesame-growing districts (Koraput, Rayagada, Nabarangpur in Odisha) while drawing on North Andhra's 200-year-old <em>odiyam</em> cracker heritage for recipe authenticity and skilled artisan labour.</p>
+
+    <table>
+      <thead><tr><th>Factor</th><th>Advantage</th><th>Quantified Benefit</th></tr></thead>
+      <tbody>
+        <tr><td>Raw Material Distance</td><td>Sesame oil mills in Koraput &lt;80 km</td><td>Transport cost ₹1.2–1.8/kg vs ₹4–6/kg from Hyderabad</td></tr>
+        <tr><td>Labour Cost</td><td>Skilled women artisans (SHG network)</td><td>₹350–450/day vs ₹700+ in urban centres</td></tr>
+        <tr><td>Solar Irradiance</td><td>~5.2–5.8 kWh/m²/day (Bay of Bengal belt)</td><td>60–70% dryer operating cost offset</td></tr>
+        <tr><td>Market Access</td><td>NH-26 / NH-130C connectivity</td><td>Hyderabad, Vizag, Bhubaneswar &lt;6h road</td></tr>
+        <tr><td>State Incentives</td><td>Eligible in Odisha MSME Policy 2022</td><td>Capital subsidy up to 30% for border districts</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── SEC 4: TECHNICAL PROCESS ── -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">04</div>
+      <div class="sec-title">Technical Process &amp; "Chanakya-Grade" Protocol</div>
+      <div class="sec-rule"></div>
+    </div>
+
+    <!-- Process Flow SVG -->
+    <div class="diagram-wrap">
+      <h3>END-TO-END PROCESSING FLOW — RASI-PINDI HERITAGE HUB</h3>
+      <svg viewBox="0 0 720 420" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 Z" fill="#c9882a"/>
+          </marker>
+        </defs>
+
+        <!-- Step boxes: 2 columns × 4 rows -->
+        <!-- Col A (left) -->
+        <!-- A1 -->
+        <rect x="30" y="20" width="180" height="70" rx="6" fill="#2c1f0e" stroke="#c9882a" stroke-width="1.5"/>
+        <text x="120" y="45" text-anchor="middle" font-size="10" fill="#e8a020" font-family="Cinzel,serif">STAGE 1</text>
+        <text x="120" y="60" text-anchor="middle" font-size="11" fill="#f5ede0" font-family="DM Sans,sans-serif" font-weight="600">Raw Material Receipt</text>
+        <text x="120" y="76" text-anchor="middle" font-size="8.5" fill="#b0a090" font-family="DM Sans,sans-serif">Floor-Free SS-304 Bins · Lot Tagging</text>
+
+        <!-- A2 -->
+        <rect x="30" y="130" width="180" height="70" rx="6" fill="#2c1f0e" stroke="#c9882a" stroke-width="1.5"/>
+        <text x="120" y="155" text-anchor="middle" font-size="10" fill="#e8a020" font-family="Cinzel,serif">STAGE 2</text>
+        <text x="120" y="170" text-anchor="middle" font-size="11" fill="#f5ede0" font-family="DM Sans,sans-serif" font-weight="600">De-clumping &amp; Sifting</text>
+        <text x="120" y="186" text-anchor="middle" font-size="8.5" fill="#b0a090" font-family="DM Sans,sans-serif">Mechanical Crumbler · 40-mesh Screen</text>
+
+        <!-- A3 -->
+        <rect x="30" y="240" width="180" height="70" rx="6" fill="#2c1f0e" stroke="#c9882a" stroke-width="1.5"/>
+        <text x="120" y="265" text-anchor="middle" font-size="10" fill="#e8a020" font-family="Cinzel,serif">STAGE 3</text>
+        <text x="120" y="280" text-anchor="middle" font-size="11" fill="#f5ede0" font-family="DM Sans,sans-serif" font-weight="600">Spice Matrix Infusion</text>
+        <text x="120" y="296" text-anchor="middle" font-size="8.5" fill="#b0a090" font-family="DM Sans,sans-serif">Garlic · Ginger · Cumin · Rock Salt</text>
+
+        <!-- A4 -->
+        <rect x="30" y="350" width="180" height="52" rx="6" fill="#8b3a1a" stroke="#c9882a" stroke-width="1.5"/>
+        <text x="120" y="372" text-anchor="middle" font-size="10" fill="#f5ede0" font-family="Cinzel,serif">QC CHECKPOINT A</text>
+        <text x="120" y="390" text-anchor="middle" font-size="8.5" fill="#e8d8c0" font-family="DM Sans,sans-serif">Aflatoxin Rapid Test · Moisture Check</text>
+
+        <!-- Col B (right) -->
+        <!-- B1 -->
+        <rect x="510" y="20" width="180" height="70" rx="6" fill="#1e3d1e" stroke="#c9882a" stroke-width="1.5"/>
+        <text x="600" y="45" text-anchor="middle" font-size="10" fill="#e8a020" font-family="Cinzel,serif">STAGE 8</text>
+        <text x="600" y="60" text-anchor="middle" font-size="11" fill="#f5ede0" font-family="DM Sans,sans-serif" font-weight="600">Packaging &amp; Dispatch</text>
+        <text x="600" y="76" text-anchor="middle" font-size="8.5" fill="#b0a090" font-family="DM Sans,sans-serif">N₂ Flush · Vacuum Seal · Barcode</text>
+
+        <!-- B2 -->
+        <rect x="510" y="130" width="180" height="70" rx="6" fill="#1e3d1e" stroke="#c9882a" stroke-width="1.5"/>
+        <text x="600" y="155" text-anchor="middle" font-size="10" fill="#e8a020" font-family="Cinzel,serif">STAGE 7</text>
+        <text x="600" y="170" text-anchor="middle" font-size="11" fill="#f5ede0" font-family="DM Sans,sans-serif" font-weight="600">Cooling &amp; QC Sampling</text>
+        <text x="600" y="186" text-anchor="middle" font-size="8.5" fill="#b0a090" font-family="DM Sans,sans-serif">NABL Lab · Batch Release Hold</text>
+
+        <!-- B3 -->
+        <rect x="510" y="240" width="180" height="70" rx="6" fill="#1e3d1e" stroke="#c9882a" stroke-width="1.5"/>
+        <text x="600" y="265" text-anchor="middle" font-size="10" fill="#e8a020" font-family="Cinzel,serif">STAGE 6</text>
+        <text x="600" y="280" text-anchor="middle" font-size="11" fill="#f5ede0" font-family="DM Sans,sans-serif" font-weight="600">Solar Tunnel Drying</text>
+        <text x="600" y="296" text-anchor="middle" font-size="8.5" fill="#b0a090" font-family="DM Sans,sans-serif">60°C Force-Conv · 6–8 hr cycle</text>
+
+        <!-- B4 -->
+        <rect x="510" y="350" width="180" height="52" rx="6" fill="#1e2e3d" stroke="#c9882a" stroke-width="1.5"/>
+        <text x="600" y="372" text-anchor="middle" font-size="10" fill="#f5ede0" font-family="Cinzel,serif">STAGE 5</text>
+        <text x="600" y="390" text-anchor="middle" font-size="8.5" fill="#b0a090" font-family="DM Sans,sans-serif">Tray Loading · Wet Weight Record</text>
+
+        <!-- Middle bridge stages -->
+        <!-- STAGE 4 – Batter Binding -->
+        <rect x="270" y="240" width="180" height="70" rx="6" fill="#3d3310" stroke="#c9882a" stroke-width="1.5"/>
+        <text x="360" y="265" text-anchor="middle" font-size="10" fill="#e8a020" font-family="Cinzel,serif">STAGE 4</text>
+        <text x="360" y="280" text-anchor="middle" font-size="11" fill="#f5ede0" font-family="DM Sans,sans-serif" font-weight="600">Fermented Rice Batter Binding</text>
+        <text x="360" y="296" text-anchor="middle" font-size="8.5" fill="#b0a090" font-family="DM Sans,sans-serif">Overnight ferment · Sheet forming</text>
+
+        <!-- QC Checkpoint B -->
+        <rect x="270" y="350" width="180" height="52" rx="6" fill="#8b3a1a" stroke="#c9882a" stroke-width="1.5"/>
+        <text x="360" y="372" text-anchor="middle" font-size="10" fill="#f5ede0" font-family="Cinzel,serif">QC CHECKPOINT B</text>
+        <text x="360" y="390" text-anchor="middle" font-size="8.5" fill="#e8d8c0" font-family="DM Sans,sans-serif">Visual Inspect · Thickness Gauge</text>
+
+        <!-- ARROWS col A (down) -->
+        <line x1="120" y1="90" x2="120" y2="128" stroke="#c9882a" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="120" y1="200" x2="120" y2="238" stroke="#c9882a" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="120" y1="310" x2="120" y2="348" stroke="#c9882a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <!-- ARROW A4 → Centre Stage 4 -->
+        <line x1="210" y1="376" x2="268" y2="376" stroke="#c9882a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <!-- ARROW Centre → QC B -->
+        <line x1="360" y1="310" x2="360" y2="348" stroke="#c9882a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <!-- ARROW QC B → Stage 5 -->
+        <line x1="452" y1="376" x2="508" y2="376" stroke="#c9882a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <!-- ARROWS col B (up) -->
+        <line x1="600" y1="348" x2="600" y2="312" stroke="#c9882a" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="600" y1="238" x2="600" y2="202" stroke="#c9882a" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="600" y1="128" x2="600" y2="92" stroke="#c9882a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <!-- Labels -->
+        <text x="360" y="14" text-anchor="middle" font-size="9" fill="#c9882a" font-family="DM Sans,sans-serif" font-weight="600">★ "CHANAKYA-GRADE" HYGIENE PROTOCOL — ZERO FLOOR CONTACT THROUGHOUT ★</text>
+      </svg>
+    </div>
+
+    <!-- Solar Tunnel Diagram -->
+    <div class="diagram-wrap">
+      <h3>SOLAR TUNNEL DRYER — CROSS-SECTION &amp; PRINCIPLE</h3>
+      <svg viewBox="0 0 720 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sky -->
+        <rect width="720" height="200" fill="#f0f4f8" rx="4"/>
+        <!-- Sun -->
+        <circle cx="80" cy="40" r="28" fill="#f5c518" opacity=".9"/>
+        <line x1="80" y1="5" x2="80" y2="0" stroke="#f5c518" stroke-width="2"/>
+        <line x1="112" y1="8" x2="116" y2="4" stroke="#f5c518" stroke-width="2"/>
+        <line x1="115" y1="40" x2="120" y2="40" stroke="#f5c518" stroke-width="2"/>
+        <!-- Solar radiation arrows -->
+        <line x1="100" y1="55" x2="170" y2="95" stroke="#f5c518" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+        <line x1="115" y1="50" x2="300" y2="92" stroke="#f5c518" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+        <line x1="130" y1="48" x2="450" y2="92" stroke="#f5c518" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+
+        <!-- Tunnel body -->
+        <!-- UV cover (polycarbonate) -->
+        <rect x="150" y="90" width="420" height="12" rx="4" fill="#b8daf0" opacity=".8" stroke="#4a90c0" stroke-width="1"/>
+        <text x="360" y="99" text-anchor="middle" font-size="8" fill="#1a3a5c" font-family="DM Sans,sans-serif">UV Polycarbonate Cover (190 μm)</text>
+
+        <!-- Air chamber -->
+        <rect x="150" y="102" width="420" height="36" fill="#fffbe0" stroke="#c9882a" stroke-width="1"/>
+        <text x="360" y="118" text-anchor="middle" font-size="9" fill="#8b3a1a" font-family="DM Sans,sans-serif" font-weight="600">Heated Air Chamber — 60°C Controlled</text>
+
+        <!-- Trays -->
+        <rect x="170" y="108" width="380" height="4" rx="2" fill="#c9882a" opacity=".5"/>
+        <text x="360" y="130" text-anchor="middle" font-size="8" fill="#5a4020" font-family="DM Sans,sans-serif">SS-304 Mesh Trays (loaded with Pindi Odiyam sheets)</text>
+
+        <!-- Base -->
+        <rect x="150" y="138" width="420" height="20" rx="2" fill="#d0c0a0" stroke="#c9882a" stroke-width="1"/>
+        <text x="360" y="152" text-anchor="middle" font-size="8" fill="#5a4020" font-family="DM Sans,sans-serif">Insulated Base (PUF 50mm)</text>
+
+        <!-- Fan -->
+        <ellipse cx="158" cy="120" rx="10" ry="18" fill="#888" stroke="#555" stroke-width="1"/>
+        <text x="158" y="156" text-anchor="middle" font-size="7" fill="#555" font-family="DM Sans,sans-serif">Fan</text>
+        <!-- Moisture out -->
+        <path d="M570,102 Q600,80 630,60" stroke="#4a90c0" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+        <text x="630" y="56" font-size="8" fill="#4a90c0" font-family="DM Sans,sans-serif">Moisture exhaust</text>
+
+        <!-- Dimensions -->
+        <line x1="150" y1="175" x2="570" y2="175" stroke="#888" stroke-width="1"/>
+        <text x="360" y="185" text-anchor="middle" font-size="8" fill="#555" font-family="DM Sans,sans-serif">Length: 8–10 m · Width: 1.5 m · Capacity: 50–80 kg/batch</text>
+        <line x1="150" y1="170" x2="150" y2="180" stroke="#888" stroke-width="1"/>
+        <line x1="570" y1="170" x2="570" y2="180" stroke="#888" stroke-width="1"/>
+
+        <!-- Electric backup label -->
+        <rect x="580" y="150" width="130" height="34" rx="4" fill="#3d1e1e" stroke="#c9882a" stroke-width="1"/>
+        <text x="645" y="163" text-anchor="middle" font-size="8" fill="#f5c070" font-family="DM Sans,sans-serif">Backup: Electric</text>
+        <text x="645" y="176" text-anchor="middle" font-size="8" fill="#f5c070" font-family="DM Sans,sans-serif">Resistance Heater</text>
+      </svg>
+    </div>
+
+    <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;margin:16px 0;">The <strong>"Chanakya-Grade" hygiene protocol</strong> is the project's core technical differentiator. It systematically eliminates each contamination point found in traditional <em>odiyam</em> making:</p>
+    <table>
+      <thead><tr><th>Traditional Risk Point</th><th>Chanakya-Grade Solution</th><th>Standard Met</th></tr></thead>
+      <tbody>
+        <tr><td>Floor-contact storage of oil cake</td><td>Direct-load SS-304 bins at mill gate</td><td>FSSAI GHP Clause 4</td></tr>
+        <tr><td>Hand-mixing without gloves</td><td>Mechanical paddle mixer + PPE protocol</td><td>ISO 22000</td></tr>
+        <tr><td>Open-air sun drying (dust/insects)</td><td>Enclosed solar tunnel with insect-mesh vents</td><td>FSSAI Schedule IV</td></tr>
+        <tr><td>Aflatoxin in stored cake</td><td>NABL rapid test at intake; 0-tolerance rejection</td><td>CODEX STAN 193</td></tr>
+        <tr><td>Moisture reabsorption</td><td>Vacuum seal + N₂ flush within 30 min of drying</td><td>BIS IS:2825</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── SEC 5: UNIT LAYOUT ── -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">05</div>
+      <div class="sec-title">Factory Unit Layout &amp; Infrastructure</div>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="diagram-wrap">
+      <h3>PROPOSED UNIT FLOOR PLAN (NOT TO SCALE) — ~1,200 sq ft PLOT</h3>
+      <svg viewBox="0 0 720 400" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer boundary -->
+        <rect x="20" y="20" width="680" height="360" rx="4" fill="#f5ede0" stroke="#2c1f0e" stroke-width="2"/>
+        <!-- Compound wall label -->
+        <text x="360" y="14" text-anchor="middle" font-size="8" fill="#2c1f0e" font-family="DM Sans,sans-serif">COMPOUND WALL · TOTAL PLOT ~1200 sq ft</text>
+
+        <!-- SOLAR TUNNEL DRYER (outdoor, south-facing) -->
+        <rect x="40" y="34" width="640" height="80" rx="4" fill="#fffbe0" stroke="#c9882a" stroke-width="2"/>
+        <text x="360" y="58" text-anchor="middle" font-size="10" fill="#8b3a1a" font-family="Cinzel,serif" font-weight="600">SOLAR TUNNEL DRYER ZONE (Outdoor · South-Facing)</text>
+        <text x="360" y="74" text-anchor="middle" font-size="8.5" fill="#5a4020" font-family="DM Sans,sans-serif">2 × Tunnel Dryers · 8 m × 1.5 m each · UV Polycarbonate Cover</text>
+        <text x="360" y="88" text-anchor="middle" font-size="8" fill="#888" font-family="DM Sans,sans-serif">☀ Solar PV Panel Array (2 kWp) above roof-line</text>
+
+        <!-- PROCESSING HALL -->
+        <rect x="40" y="126" width="420" height="170" rx="4" fill="#e8d8c0" stroke="#8b3a1a" stroke-width="1.5"/>
+        <text x="250" y="148" text-anchor="middle" font-size="10" fill="#8b3a1a" font-family="Cinzel,serif" font-weight="600">PROCESSING HALL (450 sq ft)</text>
+
+        <!-- Sub-zones inside hall -->
+        <!-- De-clumper -->
+        <rect x="52" y="158" width="120" height="58" rx="3" fill="#c9882a" opacity=".25" stroke="#c9882a" stroke-width="1"/>
+        <text x="112" y="180" text-anchor="middle" font-size="8" fill="#5a2010" font-family="DM Sans,sans-serif" font-weight="600">De-clumper</text>
+        <text x="112" y="194" text-anchor="middle" font-size="7" fill="#5a2010" font-family="DM Sans,sans-serif">+ Sifter</text>
+        <text x="112" y="207" text-anchor="middle" font-size="7" fill="#5a2010" font-family="DM Sans,sans-serif">Mech. Unit</text>
+
+        <!-- Mixer -->
+        <rect x="182" y="158" width="120" height="58" rx="3" fill="#c9882a" opacity=".25" stroke="#c9882a" stroke-width="1"/>
+        <text x="242" y="180" text-anchor="middle" font-size="8" fill="#5a2010" font-family="DM Sans,sans-serif" font-weight="600">Spice Mixer</text>
+        <text x="242" y="194" text-anchor="middle" font-size="7" fill="#5a2010" font-family="DM Sans,sans-serif">Paddle Blender</text>
+        <text x="242" y="207" text-anchor="middle" font-size="7" fill="#5a2010" font-family="DM Sans,sans-serif">50 kg cap.</text>
+
+        <!-- Sheet Forming -->
+        <rect x="312" y="158" width="136" height="58" rx="3" fill="#c9882a" opacity=".25" stroke="#c9882a" stroke-width="1"/>
+        <text x="380" y="180" text-anchor="middle" font-size="8" fill="#5a2010" font-family="DM Sans,sans-serif" font-weight="600">Sheet Forming</text>
+        <text x="380" y="194" text-anchor="middle" font-size="7" fill="#5a2010" font-family="DM Sans,sans-serif">Roll + Tray Load</text>
+        <text x="380" y="207" text-anchor="middle" font-size="7" fill="#5a2010" font-family="DM Sans,sans-serif">SS Counter</text>
+
+        <!-- Lower process -->
+        <rect x="52" y="228" width="390" height="56" rx="3" fill="#1a1208" opacity=".08" stroke="#8b3a1a" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="247" y="248" text-anchor="middle" font-size="8" fill="#5a2010" font-family="DM Sans,sans-serif" font-weight="600">Fermented Batter Station (SS vessels · Overnight fermentation rack)</text>
+        <text x="247" y="264" text-anchor="middle" font-size="7.5" fill="#888" font-family="DM Sans,sans-serif">Maintained at ambient temp · Covered with food-grade cloth</text>
+
+        <!-- PACKAGING ROOM -->
+        <rect x="472" y="126" width="228" height="90" rx="4" fill="#dce8d8" stroke="#3a6640" stroke-width="1.5"/>
+        <text x="586" y="148" text-anchor="middle" font-size="10" fill="#3a6640" font-family="Cinzel,serif" font-weight="600">PACKAGING ROOM (150 sq ft)</text>
+        <text x="586" y="165" text-anchor="middle" font-size="8" fill="#3a6640" font-family="DM Sans,sans-serif">Vacuum Sealer · N₂ Cylinder</text>
+        <text x="586" y="179" text-anchor="middle" font-size="8" fill="#3a6640" font-family="DM Sans,sans-serif">Weighing Scale · Label Applicator</text>
+        <text x="586" y="193" text-anchor="middle" font-size="8" fill="#3a6640" font-family="DM Sans,sans-serif">Positive Pressure Room</text>
+        <text x="586" y="207" text-anchor="middle" font-size="7" fill="#888" font-family="DM Sans,sans-serif">(Insect-proof mesh doors)</text>
+
+        <!-- QUALITY LAB -->
+        <rect x="472" y="226" width="228" height="70" rx="4" fill="#dce0f0" stroke="#3a3a8b" stroke-width="1.5"/>
+        <text x="586" y="248" text-anchor="middle" font-size="10" fill="#3a3a8b" font-family="Cinzel,serif" font-weight="600">QUALITY LAB (80 sq ft)</text>
+        <text x="586" y="263" text-anchor="middle" font-size="8" fill="#3a3a8b" font-family="DM Sans,sans-serif">Moisture Meter · Aflatoxin Strip</text>
+        <text x="586" y="278" text-anchor="middle" font-size="8" fill="#3a3a8b" font-family="DM Sans,sans-serif">NABL Sample Prep Area</text>
+
+        <!-- STORE -->
+        <rect x="40" y="308" width="300" height="62" rx="4" fill="#e0d0b8" stroke="#8b3a1a" stroke-width="1.5"/>
+        <text x="190" y="330" text-anchor="middle" font-size="10" fill="#8b3a1a" font-family="Cinzel,serif" font-weight="600">RAW MATERIAL STORE (200 sq ft)</text>
+        <text x="190" y="348" text-anchor="middle" font-size="8" fill="#5a4020" font-family="DM Sans,sans-serif">SS-304 Sealed Bins · Pallet Racking</text>
+        <text x="190" y="362" text-anchor="middle" font-size="8" fill="#5a4020" font-family="DM Sans,sans-serif">Temp: Ambient · Max humidity: 65%</text>
+
+        <!-- OFFICE + TOILET -->
+        <rect x="352" y="308" width="180" height="62" rx="4" fill="#f0e8d0" stroke="#8b3a1a" stroke-width="1.5"/>
+        <text x="442" y="330" text-anchor="middle" font-size="9" fill="#8b3a1a" font-family="Cinzel,serif">OFFICE + UTILITIES</text>
+        <text x="442" y="348" text-anchor="middle" font-size="8" fill="#5a4020" font-family="DM Sans,sans-serif">Admin desk · CCTV monitor</text>
+        <text x="442" y="362" text-anchor="middle" font-size="8" fill="#5a4020" font-family="DM Sans,sans-serif">Toilet · Handwash station</text>
+
+        <!-- FINISHED GOODS -->
+        <rect x="544" y="308" width="156" height="62" rx="4" fill="#dce8d8" stroke="#3a6640" stroke-width="1.5"/>
+        <text x="622" y="327" text-anchor="middle" font-size="9" fill="#3a6640" font-family="Cinzel,serif">FINISHED GOODS</text>
+        <text x="622" y="342" text-anchor="middle" font-size="8" fill="#3a6640" font-family="DM Sans,sans-serif">STORE (120 sq ft)</text>
+        <text x="622" y="358" text-anchor="middle" font-size="8" fill="#3a6640" font-family="DM Sans,sans-serif">Dispatch area · Cold packs</text>
+
+        <!-- GATE -->
+        <rect x="330" y="370" width="60" height="10" rx="2" fill="#2c1f0e"/>
+        <text x="360" y="390" text-anchor="middle" font-size="8" fill="#2c1f0e" font-family="DM Sans,sans-serif">MAIN GATE</text>
+
+        <!-- Flow arrows inside -->
+        <line x1="172" y1="186" x2="182" y2="186" stroke="#c9882a" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="302" y1="186" x2="312" y2="186" stroke="#c9882a" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="380" y1="116" x2="380" y2="124" stroke="#c9882a" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="460" y1="166" x2="470" y2="166" stroke="#3a6640" stroke-width="1.5" marker-end="url(#arr)"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ── SEC 6: MACHINERY ── -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">06</div>
+      <div class="sec-title">Machinery &amp; Equipment Schedule</div>
+      <div class="sec-rule"></div>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>Equipment</th><th>Specification</th><th>Make/Type</th><th>Qty</th><th>Est. Cost (₹)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Solar Tunnel Dryer</td><td>8m × 1.5m, UV poly cover, force-conv. fan, 60°C max</td><td>Local fabricated / TERI design</td><td>2</td><td>80,000</td></tr>
+        <tr><td>2</td><td>SS-304 Storage Bins</td><td>100L sealed, food-grade, lockable lid</td><td>SS fabricator</td><td>8</td><td>32,000</td></tr>
+        <tr><td>3</td><td>Mechanical De-clumper</td><td>40-mesh screen, 25 kg/hr, 0.5 HP motor</td><td>Gujarat / local</td><td>1</td><td>22,000</td></tr>
+        <tr><td>4</td><td>Paddle Mixer / Blender</td><td>50 kg batch, 304 SS, variable speed</td><td>Shreeji / local</td><td>1</td><td>28,000</td></tr>
+        <tr><td>5</td><td>Vacuum Sealer (Tabletop)</td><td>DZ-400T · 10m³/hr pump · 500mm sealing bar</td><td>Hualian / Vacuum Pack India</td><td>1</td><td>28,000</td></tr>
+        <tr><td>6</td><td>SS Mesh Trays</td><td>60cm × 40cm, 2mm mesh, food-grade</td><td>SS fabricator</td><td>40</td><td>18,000</td></tr>
+        <tr><td>7</td><td>Digital Moisture Meter</td><td>0–100% range, ±0.5% accuracy, grain probe</td><td>Kett / Wile</td><td>1</td><td>8,000</td></tr>
+        <tr><td>8</td><td>Electronic Platform Scale</td><td>0–150 kg, 50g resolution, OIML Class III</td><td>Phoenix / Yamato</td><td>2</td><td>10,000</td></tr>
+        <tr><td>9</td><td>Nitrogen Gas Cylinder + Regulator</td><td>47L cylinder, food-grade N₂, dual-stage reg.</td><td>Inox / Linde</td><td>2</td><td>14,000</td></tr>
+        <tr><td>10</td><td>Solar PV System</td><td>2 kWp, mono PERC panels + 150Ah battery bank</td><td>Loom Solar / Luminous</td><td>1</td><td>60,000</td></tr>
+        <tr><td>11</td><td>SS Work Counters + Shelving</td><td>SS-304, custom fabrication</td><td>Local fab</td><td>—</td><td>25,000</td></tr>
+        <tr><td>12</td><td>Label Applicator (semi-auto)</td><td>Round/flat bottle, 5–30 m/min</td><td>Videojet / Bhavya</td><td>1</td><td>15,000</td></tr>
+        <tr><td>13</td><td>Electrical Backup Heater</td><td>2 kW resistance element for dryer</td><td>Generic</td><td>1</td><td>6,000</td></tr>
+        <tr><td>14</td><td>Handwash + PPE Station</td><td>Elbow-operated SS sink, glove dispenser</td><td>SS fab</td><td>2</td><td>4,000</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="5">TOTAL MACHINERY &amp; EQUIPMENT</td><td>₹3,50,000*</td></tr></tfoot>
+    </table>
+    <p style="font-size:.82rem;color:var(--gray);margin-top:8px;">* Revised from initial estimate after detailed BOM. Balance ₹1,50,000 towards civil/structural modifications of dryer platform, plumbing, and electrical.</p>
+  </div>
+
+  <!-- ── SEC 7: FINANCIAL PROJECTIONS ── -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">07</div>
+      <div class="sec-title">Financial Projections &amp; Viability</div>
+      <div class="sec-rule"></div>
+    </div>
+
+    <!-- Means of Finance -->
+    <div class="diagram-wrap">
+      <h3>MEANS OF FINANCE — ₹5,00,000 PROJECT COST</h3>
+      <svg viewBox="0 0 680 100" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Bar stacked -->
+        <!-- Promoter 10% = 50k -->
+        <rect x="40" y="30" width="68" height="40" rx="3" fill="#8b3a1a"/>
+        <text x="74" y="52" text-anchor="middle" font-size="9" fill="white" font-family="DM Sans,sans-serif" font-weight="600">10%</text>
+        <text x="74" y="84" text-anchor="middle" font-size="8" fill="#8b3a1a" font-family="DM Sans,sans-serif">Promoter</text>
+        <text x="74" y="95" text-anchor="middle" font-size="8" fill="#8b3a1a" font-family="DM Sans,sans-serif">₹50,000</text>
+
+        <!-- Bank loan 90% = 450k -->
+        <rect x="112" y="30" width="306" height="40" rx="0" fill="#1e2e3d"/>
+        <text x="265" y="52" text-anchor="middle" font-size="9" fill="white" font-family="DM Sans,sans-serif" font-weight="600">Bank Term Loan (MUDRA/PMFME) — 90%</text>
+        <text x="265" y="84" text-anchor="middle" font-size="8" fill="#1e2e3d" font-family="DM Sans,sans-serif">₹4,50,000</text>
+
+        <!-- PMFME subsidy (credit-linked, reduces outstanding) -->
+        <rect x="422" y="30" width="238" height="40" rx="0" fill="#3a6640" opacity=".85"/>
+        <text x="541" y="48" text-anchor="middle" font-size="9" fill="white" font-family="DM Sans,sans-serif" font-weight="600">PMFME Subsidy (Credit-Linked)</text>
+        <text x="541" y="61" text-anchor="middle" font-size="8.5" fill="white" font-family="DM Sans,sans-serif">35% = ₹1,75,000 → reduces loan to ₹2,75,000</text>
+        <text x="541" y="84" text-anchor="middle" font-size="8" fill="#3a6640" font-family="DM Sans,sans-serif">Effective Net Loan</text>
+        <text x="541" y="95" text-anchor="middle" font-size="8" fill="#3a6640" font-family="DM Sans,sans-serif">₹2,75,000</text>
+
+        <!-- Total label -->
+        <text x="40" y="18" font-size="8" fill="#8b3a1a" font-family="Cinzel,serif">← Total Project Cost: ₹5,00,000 →</text>
+        <line x1="40" y1="22" x2="660" y2="22" stroke="#c9882a" stroke-width="1" stroke-dasharray="3 2"/>
+      </svg>
+    </div>
+
+    <!-- Production economics -->
+    <h4 style="font-family:'Cinzel',serif;color:var(--terra);font-size:1rem;margin:24px 0 12px;">Production Economics (Per Month · Steady State from Month 6)</h4>
+    <div class="fin-bar-wrap">
+      <div class="fin-bar-row">
+        <div class="fin-bar-label">Raw Material (oil cake)</div>
+        <div class="fin-bar-track"><div class="fin-bar-fill" style="width:28%;background:#8b3a1a;">₹16,800</div></div>
+        <div class="fin-bar-amt">₹16,800</div>
+      </div>
+      <div class="fin-bar-row">
+        <div class="fin-bar-label">Spices &amp; Batter Inputs</div>
+        <div class="fin-bar-track"><div class="fin-bar-fill" style="width:12%;background:#a04020;">₹7,200</div></div>
+        <div class="fin-bar-amt">₹7,200</div>
+      </div>
+      <div class="fin-bar-row">
+        <div class="fin-bar-label">Labour (4 persons × SHG)</div>
+        <div class="fin-bar-track"><div class="fin-bar-fill" style="width:20%;background:#1e3d1e;">₹12,000</div></div>
+        <div class="fin-bar-amt">₹12,000</div>
+      </div>
+      <div class="fin-bar-row">
+        <div class="fin-bar-label">Packaging (3-layer lam. pouches)</div>
+        <div class="fin-bar-track"><div class="fin-bar-fill" style="width:15%;background:#1e2e3d;">₹9,000</div></div>
+        <div class="fin-bar-amt">₹9,000</div>
+      </div>
+      <div class="fin-bar-row">
+        <div class="fin-bar-label">Utilities &amp; N₂ Gas</div>
+        <div class="fin-bar-track"><div class="fin-bar-fill" style="width:6%;background:#3d3310;">₹3,600</div></div>
+        <div class="fin-bar-amt">₹3,600</div>
+      </div>
+      <div class="fin-bar-row">
+        <div class="fin-bar-label">Misc. / QC / NABL samples</div>
+        <div class="fin-bar-track"><div class="fin-bar-fill" style="width:5%;background:#555;">₹3,000</div></div>
+        <div class="fin-bar-amt">₹3,000</div>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>Financial Parameter</th><th>Month 1–3 (Ramp)</th><th>Month 4–6</th><th>Month 7–12 (Steady)</th><th>Year 2 (Projected)</th></tr></thead>
+      <tbody>
+        <tr><td>Production Volume (kg/month)</td><td>80</td><td>160</td><td>250</td><td>400</td></tr>
+        <tr><td>Average Selling Price (₹/kg)</td><td>360</td><td>380</td><td>420</td><td>440</td></tr>
+        <tr><td>Gross Revenue (₹/month)</td><td>28,800</td><td>60,800</td><td>1,05,000</td><td>1,76,000</td></tr>
+        <tr><td>Total Variable Cost (₹/month)</td><td>22,000</td><td>40,000</td><td>51,600</td><td>78,000</td></tr>
+        <tr><td>Gross Profit (₹/month)</td><td>6,800</td><td>20,800</td><td>53,400</td><td>98,000</td></tr>
+        <tr><td>EMI (₹/month approx.)</td><td>5,500</td><td>5,500</td><td>5,500</td><td>4,000</td></tr>
+        <tr><td><strong>Net Surplus (₹/month)</strong></td><td><strong>1,300</strong></td><td><strong>15,300</strong></td><td><strong>47,900</strong></td><td><strong>94,000</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-grid" style="margin-top:24px;">
+      <div class="hl-box"><div class="hl-label">DSCR</div><div class="hl-val">&gt;2.0</div><div class="hl-sub">From Month 6 onwards</div></div>
+      <div class="hl-box"><div class="hl-label">Break-Even Point</div><div class="hl-val">~95 kg/mo</div><div class="hl-sub">Achievable by Month 3</div></div>
+      <div class="hl-box"><div class="hl-label">Payback Period</div><div class="hl-val">14–18 Months</div><div class="hl-sub">Post-subsidy net loan</div></div>
+      <div class="hl-box"><div class="hl-label">IRR (5-yr)</div><div class="hl-val">~42%</div><div class="hl-sub">Indicative</div></div>
+      <div class="hl-box"><div class="hl-label">Gross Margin (Steady)</div><div class="hl-val">~51%</div><div class="hl-sub">Month 7+ average</div></div>
+      <div class="hl-box"><div class="hl-label">Value Multiplication</div><div class="hl-val">30–40×</div><div class="hl-sub">vs raw oil cake price</div></div>
+    </div>
+  </div>
+
+  <!-- ── SEC 8: MARKET STRATEGY ── -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">08</div>
+      <div class="sec-title">Market Strategy &amp; Revenue Architecture</div>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="diagram-wrap">
+      <h3>DISTRIBUTION &amp; CHANNEL STRATEGY</h3>
+      <svg viewBox="0 0 720 260" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Central producer -->
+        <rect x="290" y="100" width="140" height="60" rx="6" fill="#2c1f0e" stroke="#c9882a" stroke-width="2"/>
+        <text x="360" y="124" text-anchor="middle" font-size="10" fill="#e8a020" font-family="Cinzel,serif">RASI-PINDI</text>
+        <text x="360" y="140" text-anchor="middle" font-size="10" fill="#e8a020" font-family="Cinzel,serif">HERITAGE HUB</text>
+        <text x="360" y="153" text-anchor="middle" font-size="8" fill="#b0a090" font-family="DM Sans,sans-serif">Production Unit</text>
+
+        <!-- Channel 1: Boutique / Organic stores -->
+        <rect x="30" y="20" width="150" height="55" rx="4" fill="#1e3d1e" stroke="#3a6640" stroke-width="1.5"/>
+        <text x="105" y="38" text-anchor="middle" font-size="9" fill="#a8d5ab" font-family="Cinzel,serif">Boutique Organic</text>
+        <text x="105" y="52" text-anchor="middle" font-size="9" fill="#a8d5ab" font-family="Cinzel,serif">Stores</text>
+        <text x="105" y="66" text-anchor="middle" font-size="8" fill="#7aaa7a" font-family="DM Sans,sans-serif">Margin: 35% · MRP pass-through</text>
+        <line x1="180" y1="47" x2="290" y2="120" stroke="#3a6640" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+
+        <!-- Channel 2: Modern trade -->
+        <rect x="30" y="110" width="150" height="55" rx="4" fill="#1e2e3d" stroke="#4a70a0" stroke-width="1.5"/>
+        <text x="105" y="128" text-anchor="middle" font-size="9" fill="#a0c8f0" font-family="Cinzel,serif">Supermarket</text>
+        <text x="105" y="142" text-anchor="middle" font-size="9" fill="#a0c8f0" font-family="Cinzel,serif">Chains</text>
+        <text x="105" y="156" text-anchor="middle" font-size="8" fill="#70a0d0" font-family="DM Sans,sans-serif">Margin: 40% · Fixed listing fee</text>
+        <line x1="180" y1="137" x2="290" y2="137" stroke="#4a70a0" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+
+        <!-- Channel 3: D2C Online -->
+        <rect x="30" y="200" width="150" height="55" rx="4" fill="#3d3310" stroke="#c9882a" stroke-width="1.5"/>
+        <text x="105" y="218" text-anchor="middle" font-size="9" fill="#f5d080" font-family="Cinzel,serif">D2C Online</text>
+        <text x="105" y="232" text-anchor="middle" font-size="9" fill="#f5d080" font-family="Cinzel,serif">Instagram · Website</text>
+        <text x="105" y="246" text-anchor="middle" font-size="8" fill="#b0a060" font-family="DM Sans,sans-serif">Margin: Direct · 55%+ net</text>
+        <line x1="180" y1="227" x2="290" y2="145" stroke="#c9882a" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+
+        <!-- Channel 4: Gifting -->
+        <rect x="540" y="20" width="150" height="55" rx="4" fill="#3d1e1e" stroke="#c04040" stroke-width="1.5"/>
+        <text x="615" y="38" text-anchor="middle" font-size="9" fill="#f0a0a0" font-family="Cinzel,serif">Corporate</text>
+        <text x="615" y="52" text-anchor="middle" font-size="9" fill="#f0a0a0" font-family="Cinzel,serif">Gifting</text>
+        <text x="615" y="66" text-anchor="middle" font-size="8" fill="#b08080" font-family="DM Sans,sans-serif">B2B bulk · ₹350–500/box</text>
+        <line x1="430" y1="120" x2="540" y2="47" stroke="#c04040" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+
+        <!-- Channel 5: Diaspora Export -->
+        <rect x="540" y="110" width="150" height="55" rx="4" fill="#1e3d30" stroke="#3a8b70" stroke-width="1.5"/>
+        <text x="615" y="128" text-anchor="middle" font-size="9" fill="#a0f0d0" font-family="Cinzel,serif">Indian Diaspora</text>
+        <text x="615" y="142" text-anchor="middle" font-size="9" fill="#a0f0d0" font-family="Cinzel,serif">Export (Phase 2)</text>
+        <text x="615" y="156" text-anchor="middle" font-size="8" fill="#70c0a0" font-family="DM Sans,sans-serif">UAE · UK · USA · Singapore</text>
+        <line x1="430" y1="137" x2="540" y2="137" stroke="#3a8b70" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+
+        <!-- Channel 6: Heritage Food Festivals -->
+        <rect x="540" y="200" width="150" height="55" rx="4" fill="#2e1a3d" stroke="#8060b0" stroke-width="1.5"/>
+        <text x="615" y="218" text-anchor="middle" font-size="9" fill="#c8a8f0" font-family="Cinzel,serif">Food Festivals</text>
+        <text x="615" y="232" text-anchor="middle" font-size="9" fill="#c8a8f0" font-family="Cinzel,serif">&amp; Exhibitions</text>
+        <text x="615" y="246" text-anchor="middle" font-size="8" fill="#a080d0" font-family="DM Sans,sans-serif">Brand building · Sampling</text>
+        <line x1="430" y1="145" x2="540" y2="227" stroke="#8060b0" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+      </svg>
+    </div>
+
+    <table>
+      <thead><tr><th>Market Segment</th><th>Target Geography</th><th>SKU</th><th>Retail Price</th><th>Channel Mix %</th></tr></thead>
+      <tbody>
+        <tr><td>Superfood / Health</td><td>Hyderabad, Bengaluru</td><td>100g pouch</td><td>₹95–120</td><td>30%</td></tr>
+        <tr><td>Heritage / Gourmet</td><td>Vizag, Bhubaneswar</td><td>250g pouch</td><td>₹220–280</td><td>25%</td></tr>
+        <tr><td>Corporate Gifting</td><td>Pan-India B2B</td><td>4-pack gift box</td><td>₹380–520</td><td>20%</td></tr>
+        <tr><td>D2C / Digital</td><td>All India (ship)</td><td>50g trial + 250g</td><td>₹60–280</td><td>15%</td></tr>
+        <tr><td>Diaspora Export</td><td>UAE, UK, USA</td><td>500g bulk pouch</td><td>$8–12</td><td>10%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── SEC 9: REGULATORY ── -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">09</div>
+      <div class="sec-title">Regulatory Compliance &amp; GI-Tag Roadmap</div>
+      <div class="sec-rule"></div>
+    </div>
+
+    <table>
+      <thead><tr><th>License / Certificate</th><th>Category / Authority</th><th>Timeline</th><th>Est. Cost</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>MSME Udyam Registration</td><td>MoMSME — Online</td><td>Day 1 (instant)</td><td>Nil</td><td>Pending</td></tr>
+        <tr><td>FSSAI Central License</td><td>Cat 15.1 Proprietary Food</td><td>Month 1–2</td><td>₹7,500/yr</td><td>Pending</td></tr>
+        <tr><td>Trade Mark (Brand)</td><td>IPO Class 30 (food)</td><td>Month 2–3</td><td>₹4,500</td><td>Pending</td></tr>
+        <tr><td>NABL Lab Tie-up (testing)</td><td>ISO 17025 accredited</td><td>Month 2</td><td>₹800–1,200/batch</td><td>Identified</td></tr>
+        <tr><td>BIS Hallmark (optional)</td><td>IS:2825 (processed foods)</td><td>Month 6</td><td>₹12,000</td><td>Future</td></tr>
+        <tr><td>GI Tag Application</td><td>GI Registry, Chennai</td><td>Month 6–18</td><td>₹5,000 (filing)</td><td>Research Phase</td></tr>
+        <tr><td>APEDA Export Code</td><td>For diaspora export</td><td>Phase 2 (Month 12+)</td><td>₹10,000</td><td>Future</td></tr>
+        <tr><td>ISO 22000 (Food Safety)</td><td>BIS / 3rd party</td><td>Year 2</td><td>₹60,000–80,000</td><td>Aspirational</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout" style="margin-top:24px;">
+      <strong>GI-Tag Strategy Note:</strong> The "Pindi Odiyam" product draws from a cross-border culinary heritage (Odisha + North Andhra). A joint GI application with a local producer association — filed under the <em>Geographical Indications of Goods (Registration and Protection) Act, 1999</em> — can position the product uniquely. The GI tag, once granted, becomes a permanent competitive moat that no competitor can replicate.
+    </div>
+  </div>
+
+  <!-- ── SEC 10: SWOT ── -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">10</div>
+      <div class="sec-title">SWOT Analysis</div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="swot-grid">
+      <div class="swot-cell S">
+        <div class="swot-tag">S</div>
+        <h4>⬆ Strengths</h4>
+        <ul>
+          <li>Ultra-low raw material cost (₹8–12/kg for oil cake)</li>
+          <li>30–40× value multiplication at retail</li>
+          <li>Unique cross-border heritage story (GI-eligible)</li>
+          <li>Solar-powered low operating expenditure</li>
+          <li>Chanakya-Grade hygiene — verifiable quality</li>
+          <li>SHG women's labour — social enterprise angle</li>
+          <li>35% protein — strong superfood narrative</li>
+        </ul>
+      </div>
+      <div class="swot-cell W">
+        <div class="swot-tag">W</div>
+        <h4>⬇ Weaknesses</h4>
+        <ul>
+          <li>Seasonal solar availability (mitigated: electric backup)</li>
+          <li>First-time promoter — limited brand recognition</li>
+          <li>Manual batch process limits scale initially</li>
+          <li>Oil cake supply depends on sesame season (Oct–Feb peak)</li>
+          <li>Cold-chain not required but logistics to metros is a cost</li>
+        </ul>
+      </div>
+      <div class="swot-cell O">
+        <div class="swot-tag">O</div>
+        <h4>➜ Opportunities</h4>
+        <ul>
+          <li>₹33,000 Cr Indian health snack market (growing at 15% CAGR)</li>
+          <li>PM-FME scheme — subsidy + mentoring + branding support</li>
+          <li>Rising demand for traceable, clean-label heritage foods</li>
+          <li>Export to Indian diaspora (UAE, UK, USA, Singapore)</li>
+          <li>Product line extension — sesame protein powder, energy bars</li>
+          <li>E-commerce penetration in Tier 2 cities accelerating</li>
+        </ul>
+      </div>
+      <div class="swot-cell T">
+        <div class="swot-tag">T</div>
+        <h4>⚠ Threats</h4>
+        <ul>
+          <li>Unorganised local competitors (mitigated: FSSAI/GI trust)</li>
+          <li>Sesame price volatility in drought years</li>
+          <li>Urban supermarket listing fees can be high</li>
+          <li>Large FMCG entering the "heritage snack" space</li>
+          <li>FSSAI regulatory changes (routine monitoring needed)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SEC 11: IMPLEMENTATION TIMELINE ── -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">11</div>
+      <div class="sec-title">Implementation Timeline</div>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="diagram-wrap">
+      <h3>12-MONTH IMPLEMENTATION GANTT (INDICATIVE)</h3>
+      <svg viewBox="0 0 720 320" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Header row -->
+        <rect x="0" y="0" width="720" height="30" fill="#2c1f0e"/>
+        <text x="130" y="19" text-anchor="middle" font-size="9" fill="#e8a020" font-family="Cinzel,serif">ACTIVITY</text>
+        <!-- Month cols -->
+        <line x1="260" y1="0" x2="260" y2="320" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+        <line x1="720" y1="0" x2="720" y2="320" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+        <g font-size="8" fill="#c9882a" font-family="DM Sans,sans-serif" text-anchor="middle" font-weight="600">
+          <text x="303" y="19">M1</text><text x="346" y="19">M2</text><text x="389" y="19">M3</text>
+          <text x="432" y="19">M4</text><text x="475" y="19">M5</text><text x="518" y="19">M6</text>
+          <text x="561" y="19">M7</text><text x="604" y="19">M8</text><text x="647" y="19">M9</text>
+          <text x="690" y="19">M10–12</text>
+        </g>
+
+        <!-- Rows -->
+        <g font-size="8.5" font-family="DM Sans,sans-serif">
+          <!-- Row 1 -->
+          <rect x="0" y="30" width="260" height="26" fill="#f5ede0"/>
+          <text x="8" y="47" fill="#2c1f0e" font-weight="600">Entity Registration + MSME Udyam</text>
+          <rect x="260" y="33" width="86" height="20" rx="3" fill="#8b3a1a"/>
+          <text x="303" y="47" text-anchor="middle" font-size="7.5" fill="white">Register</text>
+
+          <!-- Row 2 -->
+          <rect x="0" y="56" width="260" height="26" fill="white"/>
+          <text x="8" y="73" fill="#2c1f0e" font-weight="600">FSSAI Central License Application</text>
+          <rect x="260" y="59" width="172" height="20" rx="3" fill="#1e2e3d"/>
+          <text x="346" y="73" text-anchor="middle" font-size="7.5" fill="white">Apply → Inspection → Grant</text>
+
+          <!-- Row 3 -->
+          <rect x="0" y="82" width="260" height="26" fill="#f5ede0"/>
+          <text x="8" y="99" fill="#2c1f0e" font-weight="600">Civil Work &amp; Unit Setup</text>
+          <rect x="260" y="85" width="258" height="20" rx="3" fill="#3d3310"/>
+          <text x="389" y="99" text-anchor="middle" font-size="7.5" fill="white">Fabrication → Installation → Commissioning</text>
+
+          <!-- Row 4 -->
+          <rect x="0" y="108" width="260" height="26" fill="white"/>
+          <text x="8" y="125" fill="#2c1f0e" font-weight="600">Solar PV &amp; Tunnel Dryer Install</text>
+          <rect x="346" y="111" width="172" height="20" rx="3" fill="#c9882a"/>
+          <text x="432" y="125" text-anchor="middle" font-size="7.5" fill="white">Install → Test → Calibrate</text>
+
+          <!-- Row 5 -->
+          <rect x="0" y="134" width="260" height="26" fill="#f5ede0"/>
+          <text x="8" y="151" fill="#2c1f0e" font-weight="600">Recipe Standardisation &amp; Lab Tests</text>
+          <rect x="346" y="137" width="215" height="20" rx="3" fill="#1e3d1e"/>
+          <text x="453" y="151" text-anchor="middle" font-size="7.5" fill="white">Trials → NABL Testing → SOP Freeze</text>
+
+          <!-- Row 6 -->
+          <rect x="0" y="160" width="260" height="26" fill="white"/>
+          <text x="8" y="177" fill="#2c1f0e" font-weight="600">Branding, Packaging Design, TM Filing</text>
+          <rect x="303" y="163" width="172" height="20" rx="3" fill="#2e1a3d"/>
+          <text x="389" y="177" text-anchor="middle" font-size="7.5" fill="white">Design → Print → File TM</text>
+
+          <!-- Row 7 -->
+          <rect x="0" y="186" width="260" height="26" fill="#f5ede0"/>
+          <text x="8" y="203" fill="#2c1f0e" font-weight="600">SHG Labour Onboarding &amp; Training</text>
+          <rect x="389" y="189" width="129" height="20" rx="3" fill="#8b3a1a"/>
+          <text x="453" y="203" text-anchor="middle" font-size="7.5" fill="white">Recruit → Train</text>
+
+          <!-- Row 8 -->
+          <rect x="0" y="212" width="260" height="26" fill="white"/>
+          <text x="8" y="229" fill="#2c1f0e" font-weight="600">Trial Production &amp; Market Seeding</text>
+          <rect x="518" y="215" width="86" height="20" rx="3" fill="#3a6640"/>
+          <text x="561" y="229" text-anchor="middle" font-size="7.5" fill="white">Pilot Batch</text>
+
+          <!-- Row 9 -->
+          <rect x="0" y="238" width="260" height="26" fill="#f5ede0"/>
+          <text x="8" y="255" fill="#2c1f0e" font-weight="600">Commercial Sales Launch</text>
+          <rect x="604" y="241" width="116" height="20" rx="3" fill="#c9882a"/>
+          <text x="662" y="255" text-anchor="middle" font-size="7.5" fill="white">Full Channel Activation</text>
+
+          <!-- Row 10 -->
+          <rect x="0" y="264" width="260" height="26" fill="white"/>
+          <text x="8" y="281" fill="#2c1f0e" font-weight="600">GI-Tag Pre-application Research</text>
+          <rect x="518" y="267" width="202" height="20" rx="3" fill="#3d1e1e"/>
+          <text x="618" y="281" text-anchor="middle" font-size="7.5" fill="white">Document + Community Formation</text>
+
+          <!-- Row 11 -->
+          <rect x="0" y="290" width="260" height="26" fill="#f5ede0"/>
+          <text x="8" y="307" fill="#2c1f0e" font-weight="600">PMFME Subsidy Claim Filing</text>
+          <rect x="603" y="293" width="117" height="20" rx="3" fill="#1e3d1e"/>
+          <text x="661" y="307" text-anchor="middle" font-size="7.5" fill="white">Claim → Disbursal</text>
+        </g>
+
+        <!-- Month gridlines -->
+        <g stroke="rgba(0,0,0,.06)" stroke-width="1">
+          <line x1="303" y1="30" x2="303" y2="316"/>
+          <line x1="346" y1="30" x2="346" y2="316"/>
+          <line x1="389" y1="30" x2="389" y2="316"/>
+          <line x1="432" y1="30" x2="432" y2="316"/>
+          <line x1="475" y1="30" x2="475" y2="316"/>
+          <line x1="518" y1="30" x2="518" y2="316"/>
+          <line x1="561" y1="30" x2="561" y2="316"/>
+          <line x1="604" y1="30" x2="604" y2="316"/>
+          <line x1="647" y1="30" x2="647" y2="316"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot">M1</div>
+        <div class="tl-content">
+          <h4>Foundation Month</h4>
+          <p>Entity registration, MSME Udyam, bank account, MUDRA/PMFME loan application. Site identification finalised. Civil contractor appointed.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">M2–3</div>
+        <div class="tl-content">
+          <h4>Setup &amp; Compliance</h4>
+          <p>FSSAI application submitted. Unit civil work complete. Machinery ordered and delivered. Solar PV installed. Branding and trademark filing initiated.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">M4–5</div>
+        <div class="tl-content">
+          <h4>Trial Production</h4>
+          <p>Recipe standardisation with 3–5 trial batches. NABL lab testing of aflatoxin &amp; moisture. SHG team of 4 women trained on Chanakya-Grade protocol. First packaging samples printed.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">M6</div>
+        <div class="tl-content">
+          <h4>Soft Launch</h4>
+          <p>First 50 kg commercial batch. Distribution to 5 boutique stores in Vizag and Hyderabad. Instagram brand account and D2C website live. Corporate gifting catalogue dispatched.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">M7–12</div>
+        <div class="tl-content">
+          <h4>Scale &amp; Consolidate</h4>
+          <p>250 kg/month steady state. PMFME subsidy claim filed (post 6 months). GI documentation commenced. Channel expansion to Bhubaneswar, and food festival participation. Export feasibility study.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SEC 12: CONCLUSION ── -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">12</div>
+      <div class="sec-title">Conclusion &amp; Promoter's Declaration</div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="sec-body">
+      <p>The <strong>Rasi-Pindi Heritage Hub</strong> represents a rare convergence of zero-waste circular economics, cultural heritage, modern food science, and inclusive rural entrepreneurship. By transforming discarded black sesame oil cake into a certified, shelf-stable superfood, the project creates value at every node of the chain — for the oilseed farmers, for the SHG women processors, and for the health-conscious urban consumer.</p>
+      <p>The project is financially sound with a post-subsidy net loan of ₹2,75,000, a DSCR exceeding 2.0 from Month 6, and a payback period of 14–18 months. The GI-tag pathway provides a long-term competitive moat unavailable to any urban imitator.</p>
+
+      <div class="callout">
+        <strong>Financial Summary Recap:</strong><br><br>
+        Total Project Cost: <strong style="color:var(--saffron)">₹5,00,000</strong> &nbsp;|&nbsp;
+        Promoter Equity: <strong style="color:var(--saffron)">₹50,000 (10%)</strong> &nbsp;|&nbsp;
+        Bank Loan: <strong style="color:var(--saffron)">₹4,50,000</strong> &nbsp;|&nbsp;
+        PMFME Subsidy: <strong style="color:var(--saffron)">₹1,75,000 (35%)</strong><br>
+        Effective Net Loan: <strong style="color:var(--saffron)">₹2,75,000</strong> &nbsp;|&nbsp;
+        DSCR: <strong style="color:var(--saffron)">&gt;2.0</strong> &nbsp;|&nbsp;
+        Payback: <strong style="color:var(--saffron)">14–18 Months</strong>
+      </div>
+
+      <p>I/We, the undersigned promoter(s), hereby declare that the information furnished in this Detailed Project Report is true and correct to the best of our knowledge, and we undertake to abide by all applicable laws, regulations, and the terms and conditions of the financial assistance sought.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:48px;padding-top:24px;border-top:1px solid var(--parch);">
+        <div>
+          <div style="height:60px;border-bottom:1px solid var(--char);margin-bottom:8px;"></div>
+          <p style="font-size:.85rem;color:var(--gray);">Promoter's Signature &amp; Date</p>
+          <p style="font-size:.85rem;color:var(--gray);">Name: ________________________</p>
+          <p style="font-size:.85rem;color:var(--gray);">Place: ________________________</p>
+        </div>
+        <div>
+          <div style="height:60px;border-bottom:1px solid var(--char);margin-bottom:8px;"></div>
+          <p style="font-size:.85rem;color:var(--gray);">CA / Preparer Signature &amp; Date</p>
+          <p style="font-size:.85rem;color:var(--gray);">Name: ________________________</p>
+          <p style="font-size:.85rem;color:var(--gray);">Reg. No.: _____________________</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<div class="doc-footer">
+  <p><strong>Rasi-Pindi Heritage Hub</strong> · Detailed Project Report · Phase I · 2025–26</p>
+  <p style="margin-top:6px;opacity:.6;">Prepared under PMFME / MUDRA Framework · Black Sesame Oilseed Byproduct Value Addition · Odisha–Andhra Pradesh Border Zone</p>
+  <p style="margin-top:4px;opacity:.4;font-size:.72rem;">This document is confidential and intended solely for the purpose of seeking financial assistance. All financial projections are indicative and subject to market conditions.</p>
+</div>
+
+</body>
+</html>
