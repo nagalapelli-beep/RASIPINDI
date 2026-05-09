@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rasi-Pindi Heritage Hub — Pindi Odiyam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f0a04;
+  --char:#1a1006;
+  --deep:#231508;
+  --terra:#8b3a1a;
+  --gold:#c9882a;
+  --saffron:#e8a020;
+  --bright:#f5c518;
+  --cream:#f5ede0;
+  --parch:#ede0c8;
+  --smoke:#faf6f0;
+  --white:#ffffff;
+  --gray:#9a8a78;
+  --muted:#6a5a48;
+  --green:#2a5c30;
+  --teal:#1a4c4c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--char);
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+  line-height:1.7;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--char)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:20px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:all .4s ease;
+}
+nav.scrolled{
+  background:rgba(15,10,4,.92);
+  backdrop-filter:blur(12px);
+  padding:14px 60px;
+  border-bottom:1px solid rgba(201,136,42,.2);
+}
+.nav-logo{
+  font-family:'Cinzel',serif;
+  font-size:1.15rem;font-weight:700;
+  color:var(--cream);letter-spacing:.08em;
+  text-decoration:none;
+}
+.nav-logo span{color:var(--saffron);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{
+  color:rgba(245,237,224,.7);font-size:.82rem;
+  letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;
+  transition:color .2s;
+  font-family:'DM Sans',sans-serif;
+}
+.nav-links a:hover{color:var(--saffron);}
+.nav-cta{
+  background:transparent;border:1px solid var(--gold);
+  color:var(--gold);padding:9px 22px;
+  font-family:'DM Sans',sans-serif;font-size:.78rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:all .25s;
+  text-decoration:none;
+}
+.nav-cta:hover{background:var(--gold);color:var(--char);}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  position:relative;overflow:hidden;
+  padding:120px 40px 80px;
+  text-align:center;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 40%, rgba(139,58,26,.25) 0%, transparent 70%),
+             radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,136,42,.08) 0%, transparent 60%),
+             var(--char);
+}
+/* Mandala pattern */
+.hero-mandala{
+  position:absolute;
+  width:700px;height:700px;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  opacity:.04;
+  animation:spin 80s linear infinite;
+}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+/* Floating sesame seeds */
+.seed{
+  position:absolute;
+  width:6px;height:12px;
+  background:var(--gold);
+  border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  opacity:0;
+  animation:float-seed var(--d,12s) var(--delay,0s) ease-in-out infinite;
+}
+@keyframes float-seed{
+  0%{opacity:0;transform:translateY(100vh) rotate(var(--r,0deg))}
+  10%{opacity:.4}
+  90%{opacity:.15}
+  100%{opacity:0;transform:translateY(-100px) rotate(calc(var(--r,0deg) + 180deg))}
+}
+
+.hero-badge{
+  display:inline-block;
+  border:1px solid rgba(201,136,42,.5);
+  color:var(--saffron);
+  font-family:'DM Sans',sans-serif;
+  font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  padding:7px 20px;
+  margin-bottom:36px;
+  animation:fade-up .8s ease both;
+}
+.hero h1{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(2.8rem,7vw,6rem);
+  font-weight:700;
+  line-height:1.05;
+  margin-bottom:8px;
+  animation:fade-up .8s .15s ease both;
+}
+.hero h1 .line1{color:var(--cream);}
+.hero h1 .line2{
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--gold);
+  display:block;
+}
+.hero-subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.1rem,2.5vw,1.5rem);
+  font-style:italic;
+  color:var(--parch);
+  margin:20px auto 40px;
+  max-width:620px;
+  animation:fade-up .8s .3s ease both;
+}
+.hero-stats{
+  display:flex;gap:0;
+  border:1px solid rgba(201,136,42,.25);
+  animation:fade-up .8s .45s ease both;
+}
+.hero-stat{
+  padding:20px 40px;
+  border-right:1px solid rgba(201,136,42,.25);
+  text-align:center;
+}
+.hero-stat:last-child{border-right:none;}
+.hero-stat .num{
+  font-family:'Cinzel',serif;
+  font-size:1.6rem;font-weight:700;
+  color:var(--saffron);display:block;
+}
+.hero-stat .lbl{
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gray);
+}
+.hero-scroll{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--gray);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  animation:fade-up .8s .6s ease both;
+}
+.hero-scroll-line{
+  width:1px;height:40px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:scroll-pulse 2s ease-in-out infinite;
+}
+@keyframes scroll-pulse{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.2)}}
+@keyframes fade-up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── REVEAL ON SCROLL ── */
+.reveal{opacity:0;transform:translateY(40px);transition:all .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:all .7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:all .7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* ── SECTION COMMON ── */
+section{padding:100px 0;}
+.container{max-width:1160px;margin:0 auto;padding:0 60px;}
+.section-eyebrow{
+  font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--saffron);margin-bottom:12px;
+  font-family:'DM Sans',sans-serif;
+}
+.section-title{
+  font-family:'Cinzel',serif;
+  font-size:clamp(1.8rem,3.5vw,2.8rem);
+  font-weight:600;color:var(--cream);
+  line-height:1.2;
+}
+.section-title em{
+  font-style:italic;font-family:'Cormorant Garamond',serif;
+  color:var(--saffron);font-weight:300;font-size:1.1em;
+}
+.divider{
+  width:60px;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  margin:20px 0;
+}
+.body-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.12rem;color:var(--parch);
+  max-width:560px;line-height:1.8;
+}
+
+/* ── STORY SECTION ── */
+.story{background:var(--deep);}
+.story-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.story-visual{position:relative;}
+.story-mandala-wrap{
+  width:420px;height:420px;
+  border:1px solid rgba(201,136,42,.15);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.story-mandala-wrap::before{
+  content:'';position:absolute;
+  width:340px;height:340px;
+  border:1px solid rgba(201,136,42,.1);
+  border-radius:50%;
+}
+.story-center{
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(139,58,26,.4),rgba(15,10,4,.6));
+  border:1px solid rgba(201,136,42,.3);
+  border-radius:50%;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:20px;
+}
+.story-center-num{
+  font-family:'Cinzel',serif;font-size:2.2rem;color:var(--saffron);
+}
+.story-center-lbl{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);}
+
+/* orbit dots */
+.orbit-item{
+  position:absolute;
+  font-size:.72rem;color:var(--parch);
+  letter-spacing:.06em;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.orbit-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--gold);
+}
+.story-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+.tag{
+  border:1px solid rgba(201,136,42,.35);
+  color:var(--parch);font-size:.75rem;
+  padding:5px 14px;letter-spacing:.06em;
+}
+.tag.filled{background:var(--terra);border-color:var(--terra);color:var(--cream);}
+
+/* ── PRODUCT SECTION ── */
+.product{
+  background:var(--char);
+  position:relative;overflow:hidden;
+}
+.product::before{
+  content:'';position:absolute;
+  top:-200px;right:-200px;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(139,58,26,.12),transparent 70%);
+  pointer-events:none;
+}
+.product-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:start;
+}
+.product-card-big{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(201,136,42,.2);
+  padding:48px;
+  position:relative;
+}
+.product-card-big::before{
+  content:'';position:absolute;
+  top:0;left:0;width:40px;height:40px;
+  border-top:2px solid var(--gold);border-left:2px solid var(--gold);
+}
+.product-card-big::after{
+  content:'';position:absolute;
+  bottom:0;right:0;width:40px;height:40px;
+  border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);
+}
+.product-name{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.8rem;color:var(--cream);
+  margin-bottom:6px;
+}
+.product-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1.1rem;
+  color:var(--saffron);margin-bottom:28px;
+}
+.nutrition-wheel{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0;
+}
+.nut-item{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  padding:16px;
+}
+.nut-label{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--saffron);margin-bottom:4px;}
+.nut-val{font-family:'Cinzel',serif;font-size:1.4rem;color:var(--cream);}
+.nut-sub{font-size:.75rem;color:var(--gray);margin-top:2px;}
+
+.product-skus{margin-top:28px;}
+.sku-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.sku-name{font-size:.9rem;color:var(--parch);}
+.sku-price{font-family:'Cinzel',serif;font-size:.95rem;color:var(--saffron);}
+
+.product-features{display:flex;flex-direction:column;gap:20px;}
+.feat-item{
+  display:flex;gap:20px;align-items:flex-start;
+  padding:20px;
+  border-left:2px solid transparent;
+  transition:border-color .2s,background .2s;
+}
+.feat-item:hover{
+  border-left-color:var(--gold);
+  background:rgba(201,136,42,.05);
+}
+.feat-icon{
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(139,58,26,.3);border:1px solid rgba(201,136,42,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.feat-title{font-family:'Cinzel',serif;font-size:.9rem;color:var(--cream);margin-bottom:4px;}
+.feat-desc{font-size:.85rem;color:var(--gray);line-height:1.6;}
+
+/* ── PROCESS SECTION ── */
+.process{background:var(--deep);}
+.process-timeline{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;
+  position:relative;
+  margin-top:60px;
+}
+.process-timeline::before{
+  content:'';
+  position:absolute;
+  top:36px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.process-step{
+  padding:20px 24px;
+  position:relative;
+  text-align:center;
+}
+.step-dot{
+  width:72px;height:72px;
+  border-radius:50%;
+  background:var(--char);
+  border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;
+  font-family:'Cinzel',serif;font-size:1.1rem;color:var(--saffron);
+  position:relative;z-index:1;
+  transition:background .3s;
+}
+.process-step:hover .step-dot{background:var(--terra);}
+.step-title{font-family:'Cinzel',serif;font-size:.88rem;color:var(--cream);margin-bottom:8px;letter-spacing:.04em;}
+.step-desc{font-size:.8rem;color:var(--gray);line-height:1.6;}
+.step-badge{
+  display:inline-block;margin-top:10px;
+  font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 10px;border:1px solid rgba(201,136,42,.3);color:var(--saffron);
+}
+
+/* ── HYGIENE SECTION ── */
+.hygiene{background:var(--char);}
+.hygiene-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;margin-top:48px;
+}
+.hygiene-card{
+  background:rgba(255,255,255,.02);
+  padding:36px 28px;
+  border:1px solid rgba(255,255,255,.05);
+  transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.hygiene-card::after{
+  content:attr(data-num);
+  position:absolute;bottom:-10px;right:10px;
+  font-family:'Cinzel',serif;font-size:5rem;font-weight:700;
+  color:rgba(201,136,42,.05);
+  pointer-events:none;
+}
+.hygiene-card:hover{
+  background:rgba(139,58,26,.12);
+  border-color:rgba(201,136,42,.3);
+  transform:translateY(-4px);
+}
+.hygiene-card h4{
+  font-family:'Cinzel',serif;font-size:.9rem;color:var(--terra);
+  margin-bottom:10px;letter-spacing:.04em;
+}
+.hygiene-card .problem{
+  font-size:.82rem;color:var(--gray);margin-bottom:12px;line-height:1.6;
+  padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.05);
+}
+.hygiene-card .solution{font-size:.85rem;color:var(--parch);line-height:1.6;}
+.hygiene-card .standard{
+  margin-top:12px;font-size:.68rem;letter-spacing:.1em;
+  color:var(--saffron);text-transform:uppercase;
+}
+
+/* ── MARKET SECTION ── */
+.market{background:var(--deep);}
+.market-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;margin-top:60px;
+}
+.channel-list{display:flex;flex-direction:column;gap:16px;}
+.channel-item{
+  display:flex;align-items:center;gap:20px;
+  padding:18px 22px;
+  background:rgba(255,255,255,.02);
+  border:1px solid rgba(255,255,255,.06);
+  transition:all .25s;cursor:default;
+}
+.channel-item:hover{
+  background:rgba(201,136,42,.06);
+  border-color:rgba(201,136,42,.2);
+}
+.channel-pct{
+  font-family:'Cinzel',serif;font-size:1.2rem;color:var(--saffron);
+  min-width:52px;text-align:center;
+}
+.channel-name{font-size:.88rem;color:var(--cream);}
+.channel-note{font-size:.75rem;color:var(--gray);margin-top:2px;}
+.channel-bar{
+  margin-left:auto;height:3px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  border-radius:2px;flex-shrink:0;
+}
+
+.map-panel{
+  background:rgba(255,255,255,.02);
+  border:1px solid rgba(201,136,42,.15);
+  padding:40px;
+}
+.map-panel h3{
+  font-family:'Cinzel',serif;font-size:1rem;
+  color:var(--saffron);margin-bottom:28px;letter-spacing:.06em;
+}
+.geo-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05);
+}
+.geo-city{font-size:.88rem;color:var(--cream);}
+.geo-type{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);}
+.geo-pill{
+  font-size:.68rem;padding:3px 10px;
+  border-radius:12px;letter-spacing:.06em;
+}
+.geo-pill.ph1{background:rgba(139,58,26,.3);color:var(--saffron);border:1px solid rgba(201,136,42,.3);}
+.geo-pill.ph2{background:rgba(26,76,76,.3);color:#7ae8e8;border:1px solid rgba(26,200,200,.3);}
+
+/* ── FINANCE SECTION ── */
+.finance{background:var(--char);}
+.finance-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;margin:48px 0;
+}
+.fin-card{
+  background:rgba(255,255,255,.02);
+  padding:36px 28px;
+  border:1px solid rgba(255,255,255,.05);
+  text-align:center;
+}
+.fin-card.featured{
+  background:rgba(139,58,26,.18);
+  border-color:rgba(201,136,42,.4);
+}
+.fin-card-lbl{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);margin-bottom:8px;}
+.fin-card-val{font-family:'Cinzel',serif;font-size:2rem;color:var(--saffron);}
+.fin-card.featured .fin-card-val{color:var(--bright);}
+.fin-card-sub{font-size:.78rem;color:var(--gray);margin-top:6px;}
+
+.fin-bar-section{margin-top:48px;}
+.fin-bar-section h3{font-family:'Cinzel',serif;font-size:1rem;color:var(--cream);margin-bottom:24px;letter-spacing:.06em;}
+.bar-row{display:flex;align-items:center;gap:16px;margin-bottom:14px;}
+.bar-label{min-width:200px;font-size:.82rem;color:var(--parch);}
+.bar-track{flex:1;height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:3px;transition:width 1.2s ease;}
+.bar-amt{min-width:80px;text-align:right;font-family:'Cinzel',serif;font-size:.85rem;color:var(--saffron);}
+
+/* ── GI TAG SECTION ── */
+.gi-section{
+  background:var(--deep);
+  position:relative;overflow:hidden;
+}
+.gi-section::before{
+  content:'';position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    45deg,
+    rgba(201,136,42,.015) 0px,
+    rgba(201,136,42,.015) 1px,
+    transparent 1px,
+    transparent 40px
+  );
+}
+.gi-inner{
+  position:relative;z-index:1;
+  max-width:800px;margin:0 auto;text-align:center;
+}
+.gi-emblem{
+  width:120px;height:120px;margin:0 auto 32px;
+  border:2px solid var(--gold);border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle,rgba(139,58,26,.3),transparent);
+}
+.gi-emblem-text{
+  font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.14em;color:var(--saffron);
+}
+.gi-emblem-num{font-family:'Cinzel',serif;font-size:1.8rem;color:var(--cream);}
+.gi-title{
+  font-family:'Cinzel',serif;
+  font-size:clamp(1.6rem,3vw,2.4rem);
+  color:var(--cream);margin-bottom:20px;
+}
+.gi-body{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;color:var(--parch);
+  max-width:640px;margin:0 auto 40px;line-height:1.8;
+}
+.gi-steps{
+  display:flex;justify-content:center;gap:0;
+  border:1px solid rgba(201,136,42,.2);
+  max-width:600px;margin:0 auto;
+}
+.gi-step{
+  padding:20px 28px;
+  border-right:1px solid rgba(201,136,42,.2);
+  text-align:center;flex:1;
+}
+.gi-step:last-child{border-right:none;}
+.gi-step-num{font-family:'Cinzel',serif;color:var(--saffron);font-size:1.4rem;display:block;margin-bottom:4px;}
+.gi-step-lbl{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);}
+
+/* ── ENQUIRY SECTION ── */
+.enquiry{background:var(--char);}
+.enquiry-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;
+}
+.enquiry-form{
+  background:rgba(255,255,255,.02);
+  border:1px solid rgba(201,136,42,.2);
+  padding:48px;
+}
+.form-row{margin-bottom:22px;}
+.form-label{
+  display:block;margin-bottom:7px;
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--saffron);
+}
+.form-input{
+  width:100%;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  color:var(--cream);padding:12px 16px;font-size:.9rem;
+  font-family:'DM Sans',sans-serif;
+  outline:none;transition:border-color .2s;
+}
+.form-input:focus{border-color:var(--gold);}
+.form-input::placeholder{color:rgba(245,237,224,.25);}
+textarea.form-input{resize:vertical;min-height:100px;}
+.form-select{
+  width:100%;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  color:var(--cream);padding:12px 16px;font-size:.9rem;
+  font-family:'DM Sans',sans-serif;cursor:pointer;outline:none;
+}
+.form-select option{background:var(--char);}
+.submit-btn{
+  width:100%;padding:15px;
+  background:var(--terra);border:none;
+  color:var(--cream);font-family:'Cinzel',serif;
+  font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:all .25s;
+  margin-top:8px;
+}
+.submit-btn:hover{background:var(--gold);color:var(--char);}
+
+.contact-info{padding-top:20px;}
+.contact-item{
+  display:flex;gap:20px;align-items:flex-start;
+  padding:20px 0;border-bottom:1px solid rgba(255,255,255,.06);
+}
+.contact-icon{
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(139,58,26,.2);border:1px solid rgba(201,136,42,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+}
+.contact-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--saffron);margin-bottom:4px;}
+.contact-value{font-size:.9rem;color:var(--parch);}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);
+  padding:60px;
+  border-top:1px solid rgba(201,136,42,.15);
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:60px;max-width:1160px;margin:0 auto 48px;
+}
+.footer-brand h3{
+  font-family:'Cinzel',serif;font-size:1.1rem;
+  color:var(--cream);margin-bottom:8px;
+}
+.footer-brand h3 span{color:var(--saffron);}
+.footer-brand p{font-size:.82rem;color:var(--gray);line-height:1.7;max-width:260px;}
+.footer-col h4{
+  font-family:'Cinzel',serif;font-size:.78rem;
+  letter-spacing:.1em;color:var(--saffron);
+  margin-bottom:20px;text-transform:uppercase;
+}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:10px;}
+.footer-col a{font-size:.82rem;color:var(--gray);text-decoration:none;transition:color .2s;}
+.footer-col a:hover{color:var(--cream);}
+.footer-bottom{
+  max-width:1160px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:28px;
+  border-top:1px solid rgba(255,255,255,.05);
+  font-size:.75rem;color:var(--muted);
+}
+.cert-badges{display:flex;gap:14px;}
+.cert-badge{
+  border:1px solid rgba(201,136,42,.25);
+  color:var(--gray);font-size:.65rem;
+  padding:4px 10px;letter-spacing:.06em;
+}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  nav{padding:16px 24px;}
+  nav.scrolled{padding:12px 24px;}
+  .nav-links{display:none;}
+  .container{padding:0 24px;}
+  section{padding:70px 0;}
+  .story-grid,.product-grid,.market-grid,.enquiry-grid,.footer-grid{grid-template-columns:1fr;}
+  .process-timeline{grid-template-columns:1fr 1fr;}
+  .hygiene-grid{grid-template-columns:1fr;}
+  .finance-grid{grid-template-columns:1fr 1fr;}
+  .hero-stats{flex-direction:column;}
+  .hero-stat{border-right:none;border-bottom:1px solid rgba(201,136,42,.25);}
+  .hero-stat:last-child{border-bottom:none;}
+  .story-mandala-wrap{width:280px;height:280px;}
+  .story-mandala-wrap::before{width:220px;height:220px;}
+  .footer-bottom{flex-direction:column;gap:16px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Rasi<span>·</span>Pindi</a>
+  <ul class="nav-links">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#product">Product</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#market">Market</a></li>
+    <li><a href="#finance">Finance</a></li>
+    <li><a href="#enquiry">Enquire</a></li>
+  </ul>
+  <a href="#enquiry" class="nav-cta">Partner With Us</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+
+  <!-- Mandala SVG -->
+  <svg class="hero-mandala" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#c9882a" stroke-width="0.5">
+      <circle cx="200" cy="200" r="180"/>
+      <circle cx="200" cy="200" r="150"/>
+      <circle cx="200" cy="200" r="120"/>
+      <circle cx="200" cy="200" r="90"/>
+      <circle cx="200" cy="200" r="60"/>
+      <circle cx="200" cy="200" r="30"/>
+    </g>
+    <!-- petals -->
+    <g fill="rgba(201,136,42,0.6)">
+      <ellipse cx="200" cy="40" rx="8" ry="18" transform="rotate(0 200 200)"/>
+      <ellipse cx="200" cy="40" rx="8" ry="18" transform="rotate(30 200 200)"/>
+      <ellipse cx="200" cy="40" rx="8" ry="18" transform="rotate(60 200 200)"/>
+      <ellipse cx="200" cy="40" rx="8" ry="18" transform="rotate(90 200 200)"/>
+      <ellipse cx="200" cy="40" rx="8" ry="18" transform="rotate(120 200 200)"/>
+      <ellipse cx="200" cy="40" rx="8" ry="18" transform="rotate(150 200 200)"/>
+      <ellipse cx="200" cy="40" rx="8" ry="18" transform="rotate(180 200 200)"/>
+      <ellipse cx="200" cy="40" rx="8" ry="18" transform="rotate(210 200 200)"/>
+      <ellipse cx="200" cy="40" rx="8" ry="18" transform="rotate(240 200 200)"/>
+      <ellipse cx="200" cy="40" rx="8" ry="18" transform="rotate(270 200 200)"/>
+      <ellipse cx="200" cy="40" rx="8" ry="18" transform="rotate(300 200 200)"/>
+      <ellipse cx="200" cy="40" rx="8" ry="18" transform="rotate(330 200 200)"/>
+      <!-- inner petals -->
+      <ellipse cx="200" cy="110" rx="5" ry="12" transform="rotate(0 200 200)"/>
+      <ellipse cx="200" cy="110" rx="5" ry="12" transform="rotate(45 200 200)"/>
+      <ellipse cx="200" cy="110" rx="5" ry="12" transform="rotate(90 200 200)"/>
+      <ellipse cx="200" cy="110" rx="5" ry="12" transform="rotate(135 200 200)"/>
+      <ellipse cx="200" cy="110" rx="5" ry="12" transform="rotate(180 200 200)"/>
+      <ellipse cx="200" cy="110" rx="5" ry="12" transform="rotate(225 200 200)"/>
+      <ellipse cx="200" cy="110" rx="5" ry="12" transform="rotate(270 200 200)"/>
+      <ellipse cx="200" cy="110" rx="5" ry="12" transform="rotate(315 200 200)"/>
+    </g>
+  </svg>
+
+  <!-- Floating seeds -->
+  <div class="seed" style="left:8%;--d:14s;--delay:0s;--r:15deg"></div>
+  <div class="seed" style="left:18%;--d:11s;--delay:2s;--r:-20deg"></div>
+  <div class="seed" style="left:32%;--d:16s;--delay:4s;--r:30deg"></div>
+  <div class="seed" style="left:48%;--d:13s;--delay:1s;--r:-10deg"></div>
+  <div class="seed" style="left:62%;--d:15s;--delay:3s;--r:25deg"></div>
+  <div class="seed" style="left:75%;--d:12s;--delay:5s;--r:-35deg"></div>
+  <div class="seed" style="left:88%;--d:17s;--delay:0.5s;--r:12deg"></div>
+  <div class="seed" style="left:92%;--d:10s;--delay:6s;--r:-18deg"></div>
+
+  <div class="hero-badge">Odisha · Andhra Pradesh Border Heritage</div>
+
+  <h1>
+    <span class="line1">Rasi-Pindi</span>
+    <span class="line2">Heritage Hub</span>
+  </h1>
+
+  <p class="hero-subtitle">Where zero-waste sesame science meets two centuries of <em>odiyam</em> tradition — crafting the world's first GI-pathway black sesame crisp.</p>
+
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="num">35%</span><span class="lbl">Protein</span></div>
+    <div class="hero-stat"><span class="num">30–40×</span><span class="lbl">Value Uplift</span></div>
+    <div class="hero-stat"><span class="num">12 Mo</span><span class="lbl">Shelf Life</span></div>
+    <div class="hero-stat"><span class="num">GI</span><span class="lbl">Tag Pathway</span></div>
+    <div class="hero-stat"><span class="num">☀</span><span class="lbl">Solar Powered</span></div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── STORY ── -->
+<section class="story" id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="reveal-left">
+        <div class="story-visual">
+          <div class="story-mandala-wrap">
+            <!-- orbit items -->
+            <div class="orbit-item" style="top:-30px;left:50%;transform:translateX(-50%)">
+              <div class="orbit-dot"></div>
+              <span>Koraput</span>
+            </div>
+            <div class="orbit-item" style="right:-50px;top:50%;transform:translateY(-50%)">
+              <div class="orbit-dot"></div>
+              <span>Vizianagaram</span>
+            </div>
+            <div class="orbit-item" style="bottom:-30px;left:50%;transform:translateX(-50%)">
+              <div class="orbit-dot"></div>
+              <span>Rayagada</span>
+            </div>
+            <div class="orbit-item" style="left:-50px;top:50%;transform:translateY(-50%)">
+              <div class="orbit-dot"></div>
+              <span>Srikakulam</span>
+            </div>
+
+            <div class="story-center">
+              <div class="story-center-num">AOB GI TAG Candidate</div>
+              <div class="story-center-lbl">HACCP-Compliant SuperFood Parlakhemidi/Palasa</div>
+              <div style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold);margin:6px 0">→</div>
+              <div class="story-center-num">Traditional Heritage SuperFood</div>
+              <div class="story-center-lbl"></div>
+            </div>
+          </div>
+          <div class="story-tags">
+            <span class="tag filled">Zero-Waste</span>
+            <span class="tag">Women-Led SHG</span>
+            <span class="tag">Solar-Powered</span>
+            <span class="tag filled">PMFME Funded</span>
+            <span class="tag">NABL Tested</span>
+            <span class="tag">Superfood</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="section-eyebrow">Our Origin</div>
+        <h2 class="section-title">The Story Behind the <em>Pindi</em></h2>
+        <div class="divider"></div>
+        <p class="body-text">Black sesame oil cake — <em>til pindi</em> — leaves Odisha's expeller mills every season as animal fodder, selling for ₹8–12 per kilogram. Yet this same byproduct carries 35% protein, rich calcium, iron, and sesamin antioxidants that rival today's most celebrated superfoods.</p>
+        <br>
+        <p class="body-text">Across the border in North Andhra, the 200-year-old <em>odiyam</em> cracker tradition transforms similar grain-and-seed cakes into crisp, aromatic wafers — a technique passed through generations of women artisans.</p>
+        <br>
+        <p class="body-text">Rasi-Pindi Heritage Hub was founded to unite these two worlds: Odisha's raw material abundance with Andhra's culinary wisdom — then elevating both through modern solar-tunnel dehydration and food-science hygiene to meet global premium standards.</p>
+
+        <div style="margin-top:36px;padding:24px;background:rgba(201,136,42,.08);border-left:3px solid var(--gold);">
+          <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:var(--cream);line-height:1.7;">"The same ingredient that reaches Rural households today will feed the world's superfood shelves tomorrow — if we honour it with the science and story it deserves."</div>
+          <div style="margin-top:10px;font-size:.72rem;letter-spacing:.1em;color:var(--saffron);text-transform:uppercase;">— Founder, Rasi-Pindi Heritage Hub</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCT ── -->
+<section class="product" id="product">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:60px;">
+      <div class="section-eyebrow">The Product</div>
+      <h2 class="section-title">Pindi <em>Odiyam</em></h2>
+      <div class="divider" style="margin:20px auto;"></div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--parch);max-width:560px;margin:0 auto;">Spiced Black Sesame Crisps — shelf-stable, vacuum-sealed, heritage-certified superfood.</p>
+    </div>
+
+    <div class="product-grid">
+      <div class="product-card-big reveal-left">
+        <div class="product-name">Pindi Odiyam</div>
+        <div class="product-tagline">Spiced Black Sesame Heritage Crisp</div>
+
+        <div class="nutrition-wheel">
+          <div class="nut-item">
+            <div class="nut-label">Protein</div>
+            <div class="nut-val">~35%</div>
+            <div class="nut-sub">Per 100g</div>
+          </div>
+          <div class="nut-item">
+            <div class="nut-label">Healthy Fat</div>
+            <div class="nut-val">~28%</div>
+            <div class="nut-sub">MUFA/PUFA</div>
+          </div>
+          <div class="nut-item">
+            <div class="nut-label">Calcium</div>
+            <div class="nut-val">975mg</div>
+            <div class="nut-sub">3× vs milk</div>
+          </div>
+          <div class="nut-item">
+            <div class="nut-label">Iron</div>
+            <div class="nut-val">14.5mg</div>
+            <div class="nut-sub">High bioavail.</div>
+          </div>
+          <div class="nut-item">
+            <div class="nut-label">Dietary Fibre</div>
+            <div class="nut-val">~11%</div>
+            <div class="nut-sub">Gut health</div>
+          </div>
+          <div class="nut-item">
+            <div class="nut-label">Sesamin</div>
+            <div class="nut-val">✦</div>
+            <div class="nut-sub">Antioxidant</div>
+          </div>
+        </div>
+
+        <div class="product-skus">
+          <div class="sku-row">
+            <div>
+              <div class="sku-name">Trial Pouch — 50g</div>
+              <div style="font-size:.75rem;color:var(--gray);">First-buy / sampling SKU</div>
+            </div>
+            <div class="sku-price">₹55–65</div>
+          </div>
+          <div class="sku-row">
+            <div>
+              <div class="sku-name">Regular Pouch — 100g</div>
+              <div style="font-size:.75rem;color:var(--gray);">Boutique & health stores</div>
+            </div>
+            <div class="sku-price">₹95–120</div>
+          </div>
+          <div class="sku-row">
+            <div>
+              <div class="sku-name">Heritage Pouch — 250g</div>
+              <div style="font-size:.75rem;color:var(--gray);">Gourmet & gifting</div>
+            </div>
+            <div class="sku-price">₹220–280</div>
+          </div>
+          <div class="sku-row">
+            <div>
+              <div class="sku-name">Gift Box — 4 × 100g</div>
+              <div style="font-size:.75rem;color:var(--gray);">Corporate & festive gifting</div>
+            </div>
+            <div class="sku-price">₹380–520</div>
+          </div>
+          <div class="sku-row">
+            <div>
+              <div class="sku-name">Export Bulk — 500g</div>
+              <div style="font-size:.75rem;color:var(--gray);">Diaspora: UAE · UK · USA</div>
+            </div>
+            <div class="sku-price">$8–12</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-features reveal-right">
+        <div class="section-eyebrow" style="margin-bottom:28px;">Why Pindi Odiyam</div>
+        <div class="feat-item">
+          <div class="feat-icon">⬛</div>
+          <div>
+            <div class="feat-title">Heritage Authenticity</div>
+            <div class="feat-desc">Recipe rooted in 200-year-old North Andhra odiyam tradition. GI-tag application pathway active — permanently defensible competitive advantage.</div>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🌱</div>
+          <div>
+            <div class="feat-title">Zero-Waste Circular Economy</div>
+            <div class="feat-desc">100% upcycled black sesame oil cake — a byproduct that would otherwise sell as animal fodder — transformed into a premium superfood.</div>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">☀</div>
+          <div>
+            <div class="feat-title">Solar-Powered Production</div>
+            <div class="feat-desc">Force-convection solar tunnel dryers at 60°C. 2 kWp on-site PV array. Low carbon footprint. Green certification ready.</div>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🔬</div>
+          <div>
+            <div class="feat-title">Gourmet Hygiene</div>
+            <div class="feat-desc">Proprietary zero floor-contact protocol from mill gate to vacuum seal. NABL-certified aflatoxin testing on every batch. FSSAI Central License compliant.</div>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">⏳</div>
+          <div>
+            <div class="feat-title">12-Month Shelf Life, No Preservatives</div>
+            <div class="feat-desc">Nitrogen-flushed vacuum seal in 3-layer PET/Al/PE laminate. Achieved through science, not chemicals. Moisture locked at &lt;10% by NABL measurement.</div>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">👩</div>
+          <div>
+            <div class="feat-title">Women-Led SHG Production</div>
+            <div class="feat-desc">4 skilled women artisans from border-district Self-Help Groups. Preserves traditional craft while delivering fair, stable livelihoods.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:20px;">
+      <div class="section-eyebrow">From Byproduct to Superfood</div>
+      <h2 class="section-title">The <em>Gourmet</em> Process</h2>
+      <div class="divider" style="margin:20px auto;"></div>
+    </div>
+
+    <div class="process-timeline reveal">
+      <div class="process-step">
+        <div class="step-dot">01</div>
+        <div class="step-title">Floor-Free Sourcing</div>
+        <div class="step-desc">Oil cake collected directly into SS-304 sealed bins at mill gate. Zero floor contact. Lot tagged at source.</div>
+        <div class="step-badge">Stage 1–2</div>
+      </div>
+      <div class="process-step">
+        <div class="step-dot">02</div>
+        <div class="step-title">Spice Matrix Infusion</div>
+        <div class="step-desc">Mechanical de-clumping through 40-mesh sifter, then paddle mixing with garlic, ginger, cumin & rock salt.</div>
+        <div class="step-badge">Stage 3</div>
+      </div>
+      <div class="process-step">
+        <div class="step-dot">03</div>
+        <div class="step-title">Fermented Batter Binding</div>
+        <div class="step-desc">Overnight fermented rice batter binding (pH 4.0–4.5). Sheet forming on SS counter. QC thickness check before loading.</div>
+        <div class="step-badge">Stage 4</div>
+      </div>
+      <div class="process-step">
+        <div class="step-dot">04</div>
+        <div class="step-title">Solar Tunnel Drying</div>
+        <div class="step-desc">60°C force-convection solar tunnel. 6–8 hour cycle. Moisture &lt;10%. NABL batch sampling on exit.</div>
+        <div class="step-badge">Stage 5–7</div>
+      </div>
+      <div class="process-step">
+        <div class="step-dot">QC</div>
+        <div class="step-title">Aflatoxin & Moisture Test</div>
+        <div class="step-desc">Every batch tested for aflatoxin (&lt;15 μg/kg) and moisture (&lt;10%). Zero-tolerance rejection. NABL ISO 17025 certified.</div>
+        <div class="step-badge">QC-A & QC-B</div>
+      </div>
+      <div class="process-step">
+        <div class="step-dot">05</div>
+        <div class="step-title">N₂ Vacuum Seal</div>
+        <div class="step-desc">Vacuum-sealed and nitrogen-flushed 3-layer laminate pouch within 30 minutes of drying. 12-month shelf life without preservatives.</div>
+        <div class="step-badge">Stage 8</div>
+      </div>
+      <div class="process-step">
+        <div class="step-dot">06</div>
+        <div class="step-title">Label & Dispatch</div>
+        <div class="step-desc">Semi-automatic label application. Batch traceability code. Barcode scan. Outbound logistics to boutiques, modern trade, and D2C.</div>
+        <div class="step-badge">Final</div>
+      </div>
+      <div class="process-step">
+        <div class="step-dot">☀</div>
+        <div class="step-title">Solar PV Energy</div>
+        <div class="step-desc">2 kWp mono PERC solar panels + 150 Ah battery. Powers dryers, packaging, and lighting. Electric backup for monsoon season.</div>
+        <div class="step-badge">Infrastructure</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HYGIENE ── -->
+<section class="hygiene">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:20px;">
+      <div class="section-eyebrow">Quality Assurance</div>
+      <h2 class="section-title">Gourmet with Hygiene <em>Protocol</em></h2>
+      <div class="divider" style="margin:20px auto;"></div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--parch);max-width:520px;margin:0 auto;">Five contamination points in traditional odiyam making — each systematically eliminated.</p>
+    </div>
+
+    <div class="hygiene-grid reveal">
+      <div class="hygiene-card" data-num="01">
+        <h4>Floor-Contact Storage</h4>
+        <div class="problem">Traditional: Oil cake stored in open jute sacks on mill floor — major contamination risk.</div>
+        <div class="solution">✓ Direct-load SS-304 sealed bins at mill gate. Zero floor contact throughout transit and storage.</div>
+        <div class="standard">FSSAI GHP Clause 4</div>
+      </div>
+      <div class="hygiene-card" data-num="02">
+        <h4>Hand-Mixing Contamination</h4>
+        <div class="problem">Traditional: Hand-mixing spice matrix without gloves introduces microbial contamination.</div>
+        <div class="solution">✓ Mechanical paddle mixer + mandatory PPE protocol. Gloves, hairnets, aprons at all times.</div>
+        <div class="standard">ISO 22000</div>
+      </div>
+      <div class="hygiene-card" data-num="03">
+        <h4>Open-Air Dust & Insects</h4>
+        <div class="problem">Traditional: Open courtyard sun-drying exposes product to dust, insects, bird droppings, and rain.</div>
+        <div class="solution">✓ Fully enclosed solar tunnel dryer with insect-proof mesh vents. Temperature and humidity controlled.</div>
+        <div class="standard">FSSAI Schedule IV</div>
+      </div>
+      <div class="hygiene-card" data-num="04">
+        <h4>Aflatoxin in Stored Cake</h4>
+        <div class="problem">Traditional: Sesame oil cake stored in humid conditions develops dangerous aflatoxin mould.</div>
+        <div class="solution">✓ NABL rapid aflatoxin strip test at every lot intake. Zero-tolerance rejection policy. &lt;15 μg/kg standard.</div>
+        <div class="standard">CODEX STAN 193</div>
+      </div>
+      <div class="hygiene-card" data-num="05">
+        <h4>Moisture Reabsorption</h4>
+        <div class="problem">Traditional: Dried product stored open-air reabsorbs moisture within hours, shortening shelf life to days.</div>
+        <div class="solution">✓ Vacuum-sealed + nitrogen-flushed 3-layer laminate within 30 minutes of dryer exit. Shelf life: 12 months.</div>
+        <div class="standard">BIS IS:2825</div>
+      </div>
+      <div class="hygiene-card" data-num="QC">
+        <h4>No Batch Traceability</h4>
+        <div class="problem">Traditional: No records — impossible to trace contamination source or recall batches if needed.</div>
+        <div class="solution">✓ Full lot-tagging from mill gate. NABL LIMS records. Barcode trace to retail shelf. FSSAI Central License audit trail.</div>
+        <div class="standard">ISO 17025 / FSSAI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARKET ── -->
+<section class="market" id="market">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:20px;">
+      <div class="section-eyebrow">Go-To-Market</div>
+      <h2 class="section-title">Distribution <em>Strategy</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="market-grid">
+      <div class="reveal-left">
+        <div style="font-family:'Cinzel',serif;font-size:.82rem;color:var(--saffron);margin-bottom:20px;letter-spacing:.06em;">CHANNEL MIX · PHASE 1</div>
+        <div class="channel-list">
+          <div class="channel-item">
+            <div class="channel-pct">30%</div>
+            <div>
+              <div class="channel-name">Boutique Organic Stores</div>
+              <div class="channel-note">35% trade margin · Hyderabad, Vizag, Bhubaneswar</div>
+            </div>
+            <div class="channel-bar" style="width:80px"></div>
+          </div>
+          <div class="channel-item">
+            <div class="channel-pct">25%</div>
+            <div>
+              <div class="channel-name">Modern Trade Supermarkets</div>
+              <div class="channel-note">40% margin + listing · Distributor-led</div>
+            </div>
+            <div class="channel-bar" style="width:64px"></div>
+          </div>
+          <div class="channel-item">
+            <div class="channel-pct">20%</div>
+            <div>
+              <div class="channel-name">Corporate Gifting B2B</div>
+              <div class="channel-note">Curated gift boxes · ₹380–520/box</div>
+            </div>
+            <div class="channel-bar" style="width:52px"></div>
+          </div>
+          <div class="channel-item">
+            <div class="channel-pct">15%</div>
+            <div>
+              <div class="channel-name">D2C — Instagram + Website</div>
+              <div class="channel-note">55%+ net margin · All-India shipping</div>
+            </div>
+            <div class="channel-bar" style="width:40px"></div>
+          </div>
+          <div class="channel-item">
+            <div class="channel-pct">10%</div>
+            <div>
+              <div class="channel-name">Indian Diaspora Export</div>
+              <div class="channel-note">UAE · UK · USA · Singapore · $8–12/500g</div>
+            </div>
+            <div class="channel-bar" style="width:26px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="map-panel">
+          <h3>Target Cities · Phase Timeline</h3>
+          <div class="geo-item">
+            <div><div class="geo-city">Hyderabad</div><div class="geo-type">Boutique + D2C Launch</div></div>
+            <span class="geo-pill ph1">Month 6</span>
+          </div>
+          <div class="geo-item">
+            <div><div class="geo-city">Visakhapatnam</div><div class="geo-type">Organic + Heritage Stores</div></div>
+            <span class="geo-pill ph1">Month 6</span>
+          </div>
+          <div class="geo-item">
+            <div><div class="geo-city">Bhubaneswar</div><div class="geo-type">Modern Trade Rollout</div></div>
+            <span class="geo-pill ph1">Month 9</span>
+          </div>
+          <div class="geo-item">
+            <div><div class="geo-city">Bengaluru</div><div class="geo-type">Superfood Channel</div></div>
+            <span class="geo-pill ph1">Month 10</span>
+          </div>
+          <div class="geo-item">
+            <div><div class="geo-city">UAE / Dubai</div><div class="geo-type">Diaspora Export</div></div>
+            <span class="geo-pill ph2">Year 2</span>
+          </div>
+          <div class="geo-item">
+            <div><div class="geo-city">UK / USA / Singapore</div><div class="geo-type">Ethnic Grocery Export</div></div>
+            <span class="geo-pill ph2">Year 2</span>
+          </div>
+
+          <div style="margin-top:24px;padding:18px;background:rgba(201,136,42,.06);border-left:2px solid var(--gold);">
+            <div style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--saffron);margin-bottom:6px;">Market Size</div>
+            <div style="font-family:'Cinzel',serif;font-size:1.4rem;color:var(--cream);">₹33,000 Cr</div>
+            <div style="font-size:.82rem;color:var(--gray);">Indian Health Snack Market · 15% CAGR · Growing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── GI TAG ── -->
+<section class="gi-section">
+  <div class="container">
+    <div class="gi-inner reveal">
+      <div class="gi-emblem">
+        <div class="gi-emblem-text">GI TAG</div>
+        <div class="gi-emblem-num">1999</div>
+        <div class="gi-emblem-text">ACT PATHWAY</div>
+      </div>
+      <div class="section-eyebrow">Geographical Indication</div>
+      <h2 class="gi-title">The Permanent Competitive Moat</h2>
+      <p class="gi-body">Pindi Odiyam draws from a cross-border culinary heritage spanning Odisha and North Andhra. A joint GI application under the Geographical Indications of Goods (Registration and Protection) Act, 1999 will create a protection that no competitor — regardless of budget or scale — can replicate. The GI tag certifies origin, recipe authenticity, and cultural heritage simultaneously.</p>
+
+      <div class="gi-steps">
+        <div class="gi-step">
+          <span class="gi-step-num">M6</span>
+          <span class="gi-step-lbl">Documentation begins</span>
+        </div>
+        <div class="gi-step">
+          <span class="gi-step-num">M9</span>
+          <span class="gi-step-lbl">Producer Association</span>
+        </div>
+        <div class="gi-step">
+          <span class="gi-step-num">M12</span>
+          <span class="gi-step-lbl">GI Registry Filing</span>
+        </div>
+        <div class="gi-step">
+          <span class="gi-step-num">Y2+</span>
+          <span class="gi-step-lbl">GI Tag Granted</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ENQUIRY ── -->
+<section class="enquiry" id="enquiry">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:60px;">
+      <div class="section-eyebrow">Get In Touch</div>
+      <h2 class="section-title">Partner, Invest, <em>or Order</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="enquiry-grid">
+      <div class="enquiry-form reveal-left">
+        <div style="font-family:'Cinzel',serif;font-size:1rem;color:var(--saffron);margin-bottom:28px;letter-spacing:.06em;">SEND AN ENQUIRY</div>
+        <div class="form-row">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" placeholder="Your name">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Organisation / Company</label>
+          <input type="text" class="form-input" placeholder="Company or designation">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="your@email.com">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Phone / WhatsApp</label>
+          <input type="tel" class="form-input" placeholder="+91 98XXXXXXXX">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Nature of Enquiry</label>
+          <select class="form-select">
+            <option value="">Select enquiry type</option>
+            <option>Retail / Boutique Stock Order</option>
+            <option>Corporate Gifting — Bulk Order</option>
+            <option>Investor / Partner Enquiry</option>
+            <option>Export / Diaspora Distribution</option>
+            <option>PMFME / Government Scheme Query</option>
+            <option>Media / Press</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Message</label>
+          <textarea class="form-input" placeholder="Tell us more about your requirement..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="handleSubmit()">Send Enquiry →</button>
+        <div id="form-msg" style="margin-top:14px;font-size:.82rem;color:var(--saffron);display:none;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;">Thank you — we will respond within 24 hours.</div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="contact-info">
+          <div style="font-family:'Cinzel',serif;font-size:.82rem;color:var(--saffron);margin-bottom:28px;letter-spacing:.06em;">CONTACT DETAILS</div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Location</div>
+              <div class="contact-value">Odisha–Andhra Pradesh Border Zone<br>South Odisha / North Andhra Corridor</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉</div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">info@rasipindi.com<br>investor@rasipindi.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div>
+              <div class="contact-label">WhatsApp</div>
+              <div class="contact-value">+91 6304877983<br>Available 9 AM – 6 PM IST</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📄</div>
+            <div>
+              <div class="contact-label">Investor Documents</div>
+              <div class="contact-value">DPR, Financial Projections &amp; Floor Plan available on request for qualified investors and institutional buyers.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:40px;padding:28px;background:rgba(255,255,255,.02);border:1px solid rgba(201,136,42,.15);">
+          <div style="font-family:'Cinzel',serif;font-size:.82rem;color:var(--saffron);margin-bottom:20px;letter-spacing:.06em;">CERTIFICATIONS IN PROGRESS</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span style="border:1px solid rgba(201,136,42,.3);color:var(--parch);font-size:.72rem;padding:5px 12px;">MSME Udyam</span>
+            <span style="border:1px solid rgba(201,136,42,.3);color:var(--parch);font-size:.72rem;padding:5px 12px;">FSSAI Central</span>
+            <span style="border:1px solid rgba(201,136,42,.3);color:var(--parch);font-size:.72rem;padding:5px 12px;">NABL Tested</span>
+            <span style="border:1px solid rgba(201,136,42,.3);color:var(--parch);font-size:.72rem;padding:5px 12px;">GI Tag Pathway</span>
+            <span style="border:1px solid rgba(201,136,42,.3);color:var(--parch);font-size:.72rem;padding:5px 12px;">PMFME</span>
+            <span style="border:1px solid rgba(201,136,42,.3);color:var(--parch);font-size:.72rem;padding:5px 12px;">Trademark Filed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand reveal">
+      <h3>Rasi<span>·</span>Pindi Heritage Hub</h3>
+      <p>Zero-waste valorisation of black sesame oil cake into premium superfood crisps. Bridging Odisha's raw material belt with Andhra's culinary heritage — powered by solar energy and women artisans.</p>
+      <div style="margin-top:20px;font-size:.72rem;color:var(--muted);letter-spacing:.08em;">PMFME · MUDRA · GI-TAG PATHWAY</div>
+    </div>
+    <div class="footer-col reveal">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#product">Pindi Odiyam</a></li>
+        <li><a href="#product">Nutritional Profile</a></li>
+        <li><a href="#product">Pack Sizes & Pricing</a></li>
+        <li><a href="#product">Gift Collections</a></li>
+        <li><a href="#product">Export SKUs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col reveal">
+      <h4>Project</h4>
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#process">Process & Technology</a></li>
+        <li><a href="#finance">Financial Model</a></li>
+        <li><a href="#market">Market Strategy</a></li>
+        <li><a href="#enquiry">Investor Deck</a></li>
+      </ul>
+    </div>
+    <div class="footer-col reveal">
+      <h4>Partner</h4>
+      <ul>
+        <li><a href="#enquiry">Retail Stockist</a></li>
+        <li><a href="#enquiry">Corporate Gifting</a></li>
+        <li><a href="#enquiry">Export Distribution</a></li>
+        <li><a href="#enquiry">Investment</a></li>
+        <li><a href="#enquiry">Media & Press</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 AOB-PindiOdiyam Heritage Hub. All rights reserved. Odisha–Andhra Pradesh Border, India.</div>
+    <div class="cert-badges">
+      <span class="cert-badge">PMFME</span>
+      <span class="cert-badge">FSSAI</span>
+      <span class="cert-badge">NABL</span>
+      <span class="cert-badge">GI Pathway</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── NAV SCROLL ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── REVEAL ON SCROLL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+  observer.observe(el);
+});
+
+// ── FORM SUBMIT ──
+function handleSubmit() {
+  document.getElementById('form-msg').style.display = 'block';
+}
+
+// ── STAGGER DELAYS ──
+document.querySelectorAll('.hygiene-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.08) + 's';
+  el.classList.add('reveal');
+  observer.observe(el);
+});
+document.querySelectorAll('.process-step').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.1) + 's';
+  el.classList.add('reveal');
+  observer.observe(el);
+});
+document.querySelectorAll('.fin-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.1) + 's';
+  el.classList.add('reveal');
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
